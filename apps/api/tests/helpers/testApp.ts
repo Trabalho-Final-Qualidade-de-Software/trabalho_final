@@ -7,6 +7,7 @@ import { loadEnv } from "../../src/config/env.js";
 import { buildContainer, type Container } from "../../src/container.js";
 import { Migrator } from "../../src/infrastructure/database/Migrator.js";
 import { SqliteDatabase } from "../../src/infrastructure/database/SqliteDatabase.js";
+import { FixedClock } from "../doubles/FixedClock.js";
 
 export interface TestApp {
   app: Express;
@@ -14,12 +15,16 @@ export interface TestApp {
   cleanup: () => void;
 }
 
-export function createTestApp(): TestApp {
+export interface TestAppOptions {
+  today?: string;
+}
+
+export function createTestApp({ today = "2026-12-01" }: TestAppOptions = {}): TestApp {
   const dir = mkdtempSync(join(tmpdir(), "afazer-test-"));
   const env = loadEnv({ NODE_ENV: "test", DATABASE_PATH: join(dir, "test.sqlite"), BCRYPT_ROUNDS: "4" });
   const db = new SqliteDatabase(env.DATABASE_PATH);
   new Migrator(db).migrate();
-  const container = buildContainer({ env, db });
+  const container = buildContainer({ env, db, clock: new FixedClock(today) });
 
   return {
     app: createApp(container),

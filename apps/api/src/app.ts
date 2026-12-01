@@ -5,6 +5,7 @@ import helmet from "helmet";
 import type { Container } from "./container.js";
 import { createErrorHandler, notFoundHandler } from "./http/middlewares/errorHandler.js";
 import { authRoutes } from "./http/routes/authRoutes.js";
+import { categoryRoutes } from "./http/routes/categoryRoutes.js";
 
 export function createApp(container: Container): Express {
   const app = express();
@@ -21,6 +22,7 @@ export function createApp(container: Container): Express {
 
   const { controllers, authenticate } = container;
   app.use("/api/auth", authRoutes(controllers.auth, authenticate));
+  app.use("/api/categories", categoryRoutes(controllers.categories, authenticate));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler(container.env.NODE_ENV === "test" ? { error: () => {} } : console));
