@@ -4,8 +4,8 @@ Gerenciador de tarefas com estratégia de testes cobrindo os três níveis da Pi
 
 | Nível | Testes | Ferramentas |
 |---|---|---|
-| Unitário | **45** (36 na API + 9 no web) | Vitest, com mock, stub, spy, fake e dummy |
-| Integração | **25** | Vitest + Supertest + SQLite real |
+| Unitário | **49** (40 na API + 9 no web) | Vitest, com mock, stub, spy, fake e dummy |
+| Integração | **31** | Vitest + Supertest + SQLite real |
 | E2E | **7 cenários** | Playwright (Chromium), com vídeo e screenshot |
 
 Cobertura da API (unitários + integração): **94% das instruções e 95% das linhas** (`npm run test:coverage`).
@@ -70,7 +70,7 @@ http (rotas → middlewares → controllers → schemas zod)
 
 ## 3. Mapeamento da Suíte de Testes
 
-### Unitários (45)
+### Unitários (49)
 
 | Nível do Teste | Arquivo/Classe de Teste | O que está sendo validado | Dublê/Ferramenta utilizada |
 |----------------|-------------------------|---------------------------|----------------------------|
@@ -81,9 +81,10 @@ http (rotas → middlewares → controllers → schemas zod)
 | Unitário | `apps/api/tests/unit/domain/Task.test.ts` (9) | Regra de atraso (antes, no dia e depois do prazo); concluir, reabrir e idempotência; ordenação da lista | Sem dublês (entidade pura) · Vitest `it.each` |
 | Unitário | `apps/api/tests/unit/security/JwtTokenService.test.ts` (4) | Assinar e verificar; token de outro segredo; token expirado; algoritmo `none` recusado | Sem dublês · Vitest |
 | Unitário | `apps/api/tests/unit/http/errorHandler.test.ts` (3) | `AppError` vira status e corpo padrão; 409; erro inesperado vira 500 sem vazar detalhes | **Mock** (`Response` com `vi.fn`), **Dummy** (`Request` e `next`) · Vitest |
+| Unitário | `apps/api/tests/unit/config/env.test.ts` (4) | Quando criar os dados de demonstração: padrão por ambiente, desligar pela variável, **nunca em produção**, valor inválido recusado | Sem dublês (função pura) · Vitest |
 | Unitário | `apps/web/src/lib/format.test.ts` (9) | Prazo relativo ("Hoje", "Amanhã", "Ontem"), dias de atraso, iniciais, plural e data local | Sem dublês · Vitest |
 
-### Integração (25), com rotas, banco SQLite real e middleware de autenticação
+### Integração (31), com rotas, banco SQLite real e middleware de autenticação
 
 | Nível do Teste | Arquivo/Classe de Teste | O que está sendo validado | Dublê/Ferramenta utilizada |
 |----------------|-------------------------|---------------------------|----------------------------|
@@ -91,6 +92,7 @@ http (rotas → middlewares → controllers → schemas zod)
 | Integração | `apps/api/tests/integration/tasks.test.ts` (5) | Rotas exigem sessão; CRUD completo persistido; filtros, busca e escape de `%`; isolamento entre usuários (404); validação (título, data inválida, categoria alheia) | Supertest + SQLite real; **Stub** só do relógio (`FixedClock`) |
 | Integração | `apps/api/tests/integration/categories.test.ts` (6) | Sessão obrigatória; CRUD com contagens calculadas por SQL; `ON DELETE SET NULL` mantém a tarefa; nome duplicado (409); cor inválida (422); categoria de outro usuário (404) | Supertest + SQLite real |
 | Integração | `apps/api/tests/integration/dashboard.test.ts` (2) | Resumo exige sessão; métricas mudam ao criar e concluir tarefas | Supertest + SQLite real + `FixedClock` |
+| Integração | `apps/api/tests/integration/seed.test.ts` (6) | Migrações de seed criam só o usuário de teste, com categorias e tarefas; login `test@email.com` e métricas do painel; senha errada recusada; conta nova não vê os dados de teste; rodar de novo não duplica; sem seed o banco nasce vazio | Supertest + SQLite real |
 | Integração | `apps/api/tests/integration/health.test.ts` (4) | Saúde da API; 404 padrão; JSON malformado (400); migrações criam as tabelas | Supertest + SQLite real |
 
 ### E2E (7 cenários), com evidências em vídeo e screenshot
@@ -105,8 +107,8 @@ http (rotas → middlewares → controllers → schemas zod)
 
 **Metas mínimas:**
 
-- [x] Pelo menos 10 testes unitários (com no mínimo 2 tipos de dublês de teste documentados): **45 testes, com 5 tipos de dublê** (mock, stub, spy, fake e dummy)
-- [x] Pelo menos 4 testes de integração (rotas + banco real; middleware de autenticação ou serviço externo): **25 testes**
+- [x] Pelo menos 10 testes unitários (com no mínimo 2 tipos de dublês de teste documentados): **49 testes, com 5 tipos de dublê** (mock, stub, spy, fake e dummy)
+- [x] Pelo menos 4 testes de integração (rotas + banco real; middleware de autenticação ou serviço externo): **31 testes**
 - [x] Pelo menos 3 cenários E2E (caminho crítico completo + fluxo de erro, com evidências em vídeo/screenshot): **7 cenários**
 
 ---
@@ -136,6 +138,22 @@ npm run dev
 
 - Web: http://localhost:5173
 - API: http://localhost:3333/api (saúde em `/api/health`)
+
+#### Dados de demonstração
+
+Em desenvolvimento, a API aplica **migrações de seed** (`apps/api/src/infrastructure/database/migrations/seeds/`) logo depois das migrações de esquema, e a plataforma já abre preenchida com um único usuário de teste:
+
+| E-mail | Senha | O que tem |
+|---|---|---|
+| `test@email.com` | `senha` | 4 categorias e 12 tarefas: 3 concluídas, 2 atrasadas, 3 vencendo em 7 dias |
+
+- A senha `senha` não segue a regra do cadastro (8+ caracteres com letras e números) de propósito: a conta é criada direto no banco, só para desenvolvimento. Quem se cadastra pela tela continua sujeito à regra.
+
+- Os prazos são relativos ao dia em que o seed roda, então sempre há tarefas atrasadas e da semana.
+- Cada seed roda uma vez só (fica registrado em `schema_migrations`).
+- Para recomeçar do zero, pare o servidor e apague `apps/api/data/`.
+- Para desligar, defina `SEED_DEMO_DATA=false` em `apps/api/.env`.
+- Em **produção os dados de demonstração nunca são criados**, e os testes automatizados usam banco limpo.
 
 Build de produção: `npm run build`, depois `npm start` (API) e `npm run preview -w @afazer/web` (web).
 
