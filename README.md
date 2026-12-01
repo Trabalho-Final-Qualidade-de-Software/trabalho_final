@@ -8,7 +8,7 @@ Gerenciador de tarefas com estratégia de testes cobrindo os três níveis da Pi
 | Integração | **31** | Vitest + Supertest + SQLite real |
 | E2E | **7 cenários** | Playwright (Chromium), com vídeo e screenshot |
 
-Cobertura da API (unitários + integração): **94% das instruções e 95% das linhas** (`npm run test:coverage`).
+Cobertura da API (unitários + integração): **95% das instruções e 97% das linhas** (`npm run test:coverage`).
 
 ---
 
@@ -148,7 +148,6 @@ Em desenvolvimento, a API aplica **migrações de seed** (`apps/api/src/infrastr
 | `test@email.com` | `senha` | 4 categorias e 12 tarefas: 3 concluídas, 2 atrasadas, 3 vencendo em 7 dias |
 
 - A senha `senha` não segue a regra do cadastro (8+ caracteres com letras e números) de propósito: a conta é criada direto no banco, só para desenvolvimento. Quem se cadastra pela tela continua sujeito à regra.
-
 - Os prazos são relativos ao dia em que o seed roda, então sempre há tarefas atrasadas e da semana.
 - Cada seed roda uma vez só (fica registrado em `schema_migrations`).
 - Para recomeçar do zero, pare o servidor e apague `apps/api/data/`.
