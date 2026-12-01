@@ -8,7 +8,7 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="empty" style={{ borderTop: "1px solid var(--color-border)" }}>
+    <div className="empty">
       <h3>{title}</h3>
       <p>{description}</p>
       {action}
