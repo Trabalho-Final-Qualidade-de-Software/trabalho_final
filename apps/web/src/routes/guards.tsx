@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation, type Location } from "react-router-dom";
 import { Spinner } from "../components/atoms";
 import { CategoriesProvider } from "../contexts/CategoriesContext";
 import { useAuth } from "../contexts/AuthContext";
@@ -26,7 +26,11 @@ export function ProtectedRoute() {
 
 export function PublicOnlyRoute() {
   const { status } = useAuth();
+  const location = useLocation();
   if (status === "loading") return <LoadingScreen />;
-  if (status === "authenticated") return <Navigate to="/" replace />;
+  if (status === "authenticated") {
+    const from = (location.state as { from?: Location } | null)?.from;
+    return <Navigate to={from ? `${from.pathname}${from.search}` : "/"} replace />;
+  }
   return <Outlet />;
 }
