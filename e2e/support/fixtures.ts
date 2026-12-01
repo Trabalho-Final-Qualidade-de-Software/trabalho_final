@@ -32,6 +32,10 @@ export async function createTaskViaApi(
   return (await response.json()).task.id as number;
 }
 
-export async function evidence(page: Page, name: string, outputPath: (name: string) => string): Promise<void> {
+export async function evidence(
+  page: Page,
+  name: string,
+  outputPath: (name: string) => string,
+): Promise<void> {
   await page.screenshot({ path: outputPath(`${name}.png`), fullPage: true });
 }

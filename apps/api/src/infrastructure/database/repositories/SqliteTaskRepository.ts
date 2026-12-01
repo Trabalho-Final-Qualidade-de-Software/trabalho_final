@@ -1,6 +1,10 @@
 import type { SQLInputValue } from "node:sqlite";
 import { Task } from "../../../domain/entities/Task.js";
-import type { ITaskRepository, NewTaskData, TaskFilters } from "../../../domain/repositories/ITaskRepository.js";
+import type {
+  ITaskRepository,
+  NewTaskData,
+  TaskFilters,
+} from "../../../domain/repositories/ITaskRepository.js";
 import type { Priority } from "../../../domain/value-objects/Priority.js";
 import type { TaskStatus } from "../../../domain/value-objects/TaskStatus.js";
 import type { SqliteDatabase } from "../SqliteDatabase.js";
@@ -100,7 +104,9 @@ export class SqliteTaskRepository implements ITaskRepository {
   }
 
   delete(userId: number, id: number): boolean {
-    const result = this.db.connection.prepare("DELETE FROM tasks WHERE id = ? AND user_id = ?").run(id, userId);
+    const result = this.db.connection
+      .prepare("DELETE FROM tasks WHERE id = ? AND user_id = ?")
+      .run(id, userId);
     return Number(result.changes) > 0;
   }
 

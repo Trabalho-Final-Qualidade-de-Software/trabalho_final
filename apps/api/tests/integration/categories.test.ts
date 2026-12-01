@@ -47,7 +47,10 @@ describe("Categorias (rotas + banco real)", () => {
 
   it("excluir a categoria mantém as tarefas, agora sem categoria (ON DELETE SET NULL)", async () => {
     const { agent, user } = await signUp(ctx.app);
-    const { body } = await agent.post("/api/categories").send({ name: "Pessoal", color: "green" }).expect(201);
+    const { body } = await agent
+      .post("/api/categories")
+      .send({ name: "Pessoal", color: "green" })
+      .expect(201);
     ctx.container.db.connection
       .prepare("INSERT INTO tasks (user_id, category_id, title) VALUES (?, ?, ?)")
       .run(user.id, body.category.id, "Pagar conta");
@@ -78,7 +81,10 @@ describe("Categorias (rotas + banco real)", () => {
   it("categoria de outro usuário responde 404 (não revela que existe)", async () => {
     const ana = await signUp(ctx.app, "Ana");
     const bruno = await signUp(ctx.app, "Bruno");
-    const { body } = await ana.agent.post("/api/categories").send({ name: "Segredo", color: "rose" }).expect(201);
+    const { body } = await ana.agent
+      .post("/api/categories")
+      .send({ name: "Segredo", color: "rose" })
+      .expect(201);
 
     const res = await bruno.agent.patch(`/api/categories/${body.category.id}`).send({ name: "Invadido" });
     expect(res.status).toBe(404);

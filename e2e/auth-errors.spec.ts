@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 import { evidence, registerViaApi, uniqueUser } from "./support/fixtures";
 
 test.describe("Fluxos de erro de autenticação", () => {
-  test("login com senha errada mostra o alerta e continua na tela de login", async ({ page, browser }, testInfo) => {
+  test("login com senha errada mostra o alerta e continua na tela de login", async ({
+    page,
+    browser,
+  }, testInfo) => {
     const setup = await browser.newPage();
     const user = await registerViaApi(setup, uniqueUser());
     await setup.close();

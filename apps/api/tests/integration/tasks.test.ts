@@ -20,7 +20,10 @@ describe("Tarefas (rotas + banco real, stub FixedClock)", () => {
 
   it("CRUD completo persiste no SQLite", async () => {
     const { agent, user } = await signUp(ctx.app);
-    const { body: cat } = await agent.post("/api/categories").send({ name: "Faculdade", color: "blue" }).expect(201);
+    const { body: cat } = await agent
+      .post("/api/categories")
+      .send({ name: "Faculdade", color: "blue" })
+      .expect(201);
 
     const created = await agent.post("/api/tasks").send({
       title: "Entregar relatório de testes",
@@ -33,7 +36,9 @@ describe("Tarefas (rotas + banco real, stub FixedClock)", () => {
     expect(created.body.task).toMatchObject({ priority: "high", overdue: true, categoryId: cat.category.id });
     const id = created.body.task.id as number;
 
-    const row = ctx.container.db.connection.prepare("SELECT title, user_id FROM tasks WHERE id = ?").get(id) as {
+    const row = ctx.container.db.connection
+      .prepare("SELECT title, user_id FROM tasks WHERE id = ?")
+      .get(id) as {
       title: string;
       user_id: number;
     };
@@ -56,7 +61,10 @@ describe("Tarefas (rotas + banco real, stub FixedClock)", () => {
 
   it("filtra por status, prioridade, categoria e busca (com % tratado como texto)", async () => {
     const { agent } = await signUp(ctx.app);
-    const { body: cat } = await agent.post("/api/categories").send({ name: "Trabalho", color: "sky" }).expect(201);
+    const { body: cat } = await agent
+      .post("/api/categories")
+      .send({ name: "Trabalho", color: "sky" })
+      .expect(201);
     const create = (data: object) => agent.post("/api/tasks").send(data).expect(201);
 
     await create({ title: "Configurar Playwright", priority: "high", categoryId: cat.category.id });
@@ -65,7 +73,9 @@ describe("Tarefas (rotas + banco real, stub FixedClock)", () => {
     await agent.patch(`/api/tasks/${feita.task.id}`).send({ status: "done" }).expect(200);
 
     const titles = async (query: string) =>
-      ((await agent.get(`/api/tasks${query}`).expect(200)).body.tasks as Array<{ title: string }>).map((t) => t.title);
+      ((await agent.get(`/api/tasks${query}`).expect(200)).body.tasks as Array<{ title: string }>).map(
+        (t) => t.title,
+      );
 
     expect(await titles("?status=done")).toEqual(["Montar diagrama"]);
     expect(await titles("?priority=high")).toEqual(["Configurar Playwright"]);
@@ -103,7 +113,9 @@ describe("Tarefas (rotas + banco real, stub FixedClock)", () => {
     expect(badDate.status).toBe(422);
     expect(badDate.body.error.details.dueDate).toEqual(["Data inválida."]);
 
-    const foreign = await ana.agent.post("/api/tasks").send({ title: "Tarefa", categoryId: catBruno.category.id });
+    const foreign = await ana.agent
+      .post("/api/tasks")
+      .send({ title: "Tarefa", categoryId: catBruno.category.id });
     expect(foreign.status).toBe(422);
     expect(foreign.body.error.code).toBe("INVALID_CATEGORY");
   });

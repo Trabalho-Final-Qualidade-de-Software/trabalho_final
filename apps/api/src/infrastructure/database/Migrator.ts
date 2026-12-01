@@ -31,7 +31,9 @@ export class Migrator {
     );
 
     const applied = new Set(
-      (conn.prepare("SELECT name FROM schema_migrations").all() as Array<{ name: string }>).map((r) => r.name),
+      (conn.prepare("SELECT name FROM schema_migrations").all() as Array<{ name: string }>).map(
+        (r) => r.name,
+      ),
     );
 
     const pending = readdirSync(directory)

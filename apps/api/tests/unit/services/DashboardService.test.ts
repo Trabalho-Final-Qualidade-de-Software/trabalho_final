@@ -44,7 +44,13 @@ describe("DashboardService (fake InMemoryTaskRepository, stub FixedClock)", () =
     tasks.create(ANA, { title: "Pendente 2" });
     tasks.update(ANA, a.id, { status: "done" });
 
-    expect(dashboard.summary(ANA)).toMatchObject({ total: 3, done: 1, pending: 2, overdue: 0, completionRate: 33 });
+    expect(dashboard.summary(ANA)).toMatchObject({
+      total: 3,
+      done: 1,
+      pending: 2,
+      overdue: 0,
+      completionRate: 33,
+    });
   });
 
   it("considera só as tarefas do usuário", () => {

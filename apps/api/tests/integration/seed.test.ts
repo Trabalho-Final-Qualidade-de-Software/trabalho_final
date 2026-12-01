@@ -13,8 +13,7 @@ describe("Dados de demonstração (migrações de seed + rotas + banco real)", (
 
   afterAll(() => ctx.cleanup());
 
-  const count = (sql: string) =>
-    (ctx.container.db.connection.prepare(sql).get() as { n: number }).n;
+  const count = (sql: string) => (ctx.container.db.connection.prepare(sql).get() as { n: number }).n;
 
   it("cria só o usuário de teste, com 4 categorias e 12 tarefas", () => {
     expect(count("SELECT COUNT(*) AS n FROM users")).toBe(1);
@@ -47,7 +46,9 @@ describe("Dados de demonstração (migrações de seed + rotas + banco real)", (
   });
 
   it("senha errada para a conta de teste continua sendo recusada", async () => {
-    const res = await request(ctx.app).post("/api/auth/login").send({ email: "test@email.com", password: "Senha123" });
+    const res = await request(ctx.app)
+      .post("/api/auth/login")
+      .send({ email: "test@email.com", password: "Senha123" });
     expect(res.status).toBe(401);
   });
 
@@ -72,7 +73,9 @@ describe("Dados de demonstração (migrações de seed + rotas + banco real)", (
   it("sem seed, o banco nasce vazio (testes e produção)", () => {
     const clean = createTestApp();
     try {
-      expect((clean.container.db.connection.prepare("SELECT COUNT(*) AS n FROM users").get() as { n: number }).n).toBe(0);
+      expect(
+        (clean.container.db.connection.prepare("SELECT COUNT(*) AS n FROM users").get() as { n: number }).n,
+      ).toBe(0);
     } finally {
       clean.cleanup();
     }

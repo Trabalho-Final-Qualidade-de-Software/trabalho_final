@@ -12,7 +12,12 @@ interface SegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
 }
 
-export function SegmentedControl<T extends string>({ legend, options, value, onChange }: SegmentedControlProps<T>) {
+export function SegmentedControl<T extends string>({
+  legend,
+  options,
+  value,
+  onChange,
+}: SegmentedControlProps<T>) {
   const name = useId();
   return (
     <fieldset className="field span-2">

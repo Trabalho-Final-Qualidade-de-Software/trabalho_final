@@ -17,7 +17,15 @@ export function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-  const handleSubmit = async ({ name, email, password }: { name: string; email: string; password: string }) => {
+  const handleSubmit = async ({
+    name,
+    email,
+    password,
+  }: {
+    name: string;
+    email: string;
+    password: string;
+  }) => {
     setSubmitting(true);
     setError(null);
     setFieldErrors({});

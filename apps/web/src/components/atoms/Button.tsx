@@ -14,11 +14,30 @@ interface ButtonStyleProps {
   iconOnly?: boolean;
 }
 
-export function buttonClass({ variant = "secondary", size = "md", block, iconOnly }: ButtonStyleProps): string {
-  return cx("btn", `btn--${variant}`, size === "sm" && "btn--sm", block && "btn--block", iconOnly && "btn--icon");
+export function buttonClass({
+  variant = "secondary",
+  size = "md",
+  block,
+  iconOnly,
+}: ButtonStyleProps): string {
+  return cx(
+    "btn",
+    `btn--${variant}`,
+    size === "sm" && "btn--sm",
+    block && "btn--block",
+    iconOnly && "btn--icon",
+  );
 }
 
-function ButtonContent({ icon, loading, children }: { icon?: IconName; loading?: boolean; children?: ReactNode }) {
+function ButtonContent({
+  icon,
+  loading,
+  children,
+}: {
+  icon?: IconName;
+  loading?: boolean;
+  children?: ReactNode;
+}) {
   return (
     <>
       {loading ? <Spinner /> : icon && <Icon name={icon} />}
@@ -64,7 +83,16 @@ export function Button({
 
 interface ButtonLinkProps extends ButtonStyleProps, LinkProps {}
 
-export function ButtonLink({ variant, size, block, icon, iconOnly, className, children, ...rest }: ButtonLinkProps) {
+export function ButtonLink({
+  variant,
+  size,
+  block,
+  icon,
+  iconOnly,
+  className,
+  children,
+  ...rest
+}: ButtonLinkProps) {
   return (
     <Link className={cx(buttonClass({ variant, size, block, iconOnly }), className)} {...rest}>
       <ButtonContent icon={icon}>{children}</ButtonContent>

@@ -43,7 +43,13 @@ export function CategoryForm({ submitting, error, onSubmit }: CategoryFormProps)
         <fieldset className="swatches">
           <legend className="sr-only">Cor</legend>
           {CATEGORY_COLORS.map((c) => (
-            <Swatch key={c} name={`${id}-color`} color={c} checked={color === c} onChange={() => setColor(c)} />
+            <Swatch
+              key={c}
+              name={`${id}-color`}
+              color={c}
+              checked={color === c}
+              onChange={() => setColor(c)}
+            />
           ))}
         </fieldset>
         <Button type="submit" variant="primary" loading={submitting}>

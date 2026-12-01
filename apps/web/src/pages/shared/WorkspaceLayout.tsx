@@ -29,7 +29,9 @@ export function WorkspaceLayout({ header, children, narrow }: WorkspaceLayoutPro
     <AppLayout
       narrow={narrow}
       header={header}
-      sidebar={<Sidebar user={user} categories={categories} onLogout={handleLogout} loggingOut={loggingOut} />}
+      sidebar={
+        <Sidebar user={user} categories={categories} onLogout={handleLogout} loggingOut={loggingOut} />
+      }
     >
       {children}
     </AppLayout>
