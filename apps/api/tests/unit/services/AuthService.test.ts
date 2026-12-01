@@ -31,7 +31,7 @@ const stubHasher: IPasswordHasher = {
   compare: async (plain, hash) => hash === `hash:${plain}`,
 };
 
-describe("AuthService", () => {
+describe("AuthService (mock do IUserRepository, stub do IPasswordHasher, spy no JwtTokenService)", () => {
   let users: ReturnType<typeof mockUserRepository>;
   let tokens: JwtTokenService;
   let service: AuthService;

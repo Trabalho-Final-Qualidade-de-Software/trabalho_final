@@ -12,7 +12,7 @@ function mockResponse() {
 const dummyReq = {} as Request;
 const dummyNext = (() => {}) as NextFunction;
 
-describe("errorHandler (mock de Response)", () => {
+describe("errorHandler (mock de Response, dummies de Request e next)", () => {
   it("converte AppError no status e no corpo padrão, com detalhes por campo", () => {
     const res = mockResponse();
     const handler = createErrorHandler({ error: vi.fn() });

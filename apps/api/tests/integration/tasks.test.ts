@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { signUp } from "../helpers/auth.js";
 import { createTestApp, type TestApp } from "../helpers/testApp.js";
 
-describe("Tarefas (rotas + banco real)", () => {
+describe("Tarefas (rotas + banco real, stub FixedClock)", () => {
   let ctx: TestApp;
 
   beforeAll(() => {
