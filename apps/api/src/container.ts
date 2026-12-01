@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 import { AuthService } from "./application/services/AuthService.js";
 import { CategoryService } from "./application/services/CategoryService.js";
+import { DashboardService } from "./application/services/DashboardService.js";
 import { TaskService } from "./application/services/TaskService.js";
 import type { Env } from "./config/env.js";
 import type { IClock } from "./domain/ports/IClock.js";
@@ -15,6 +16,7 @@ import { JwtTokenService } from "./infrastructure/security/JwtTokenService.js";
 import { SystemClock } from "./infrastructure/time/SystemClock.js";
 import { AuthController } from "./http/controllers/AuthController.js";
 import { CategoryController } from "./http/controllers/CategoryController.js";
+import { DashboardController } from "./http/controllers/DashboardController.js";
 import { TaskController } from "./http/controllers/TaskController.js";
 import { createAuthenticate } from "./http/middlewares/authenticate.js";
 
@@ -29,6 +31,7 @@ export interface Container {
     auth: AuthController;
     categories: CategoryController;
     tasks: TaskController;
+    dashboard: DashboardController;
   };
 }
 
@@ -49,6 +52,7 @@ export function buildContainer({ env, db, clock = new SystemClock() }: Container
   const authService = new AuthService(users, hasher, tokens);
   const categoryService = new CategoryService(categories, clock);
   const taskService = new TaskService(tasks, categories, clock);
+  const dashboardService = new DashboardService(tasks, clock);
 
   return {
     env,
@@ -61,6 +65,7 @@ export function buildContainer({ env, db, clock = new SystemClock() }: Container
       auth: new AuthController(authService, env),
       categories: new CategoryController(categoryService),
       tasks: new TaskController(taskService),
+      dashboard: new DashboardController(dashboardService),
     },
   };
 }

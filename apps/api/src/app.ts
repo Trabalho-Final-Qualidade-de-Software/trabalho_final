@@ -6,6 +6,7 @@ import type { Container } from "./container.js";
 import { createErrorHandler, notFoundHandler } from "./http/middlewares/errorHandler.js";
 import { authRoutes } from "./http/routes/authRoutes.js";
 import { categoryRoutes } from "./http/routes/categoryRoutes.js";
+import { dashboardRoutes } from "./http/routes/dashboardRoutes.js";
 import { taskRoutes } from "./http/routes/taskRoutes.js";
 
 export function createApp(container: Container): Express {
@@ -25,6 +26,7 @@ export function createApp(container: Container): Express {
   app.use("/api/auth", authRoutes(controllers.auth, authenticate));
   app.use("/api/categories", categoryRoutes(controllers.categories, authenticate));
   app.use("/api/tasks", taskRoutes(controllers.tasks, authenticate));
+  app.use("/api/dashboard", dashboardRoutes(controllers.dashboard, authenticate));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler(container.env.NODE_ENV === "test" ? { error: () => {} } : console));
