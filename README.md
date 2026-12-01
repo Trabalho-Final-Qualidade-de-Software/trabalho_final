@@ -64,7 +64,7 @@ http (rotas → middlewares → controllers → schemas zod)
 - **D:** a injeção de dependência fica em um único ponto, `apps/api/src/container.ts` (composition root).
 - Os erros seguem um formato único: `{ error: { code, message, details } }` (401, 404, 409 e 422).
 
-**Web (atomic design):** `apps/web/src/components/{atoms,molecules,organisms,templates}` e `apps/web/src/pages`. O design system (tokens claro/escuro e classes em camadas CSS) fica em `apps/web/src/styles/`. É monocromático, usa a fonte Geist e tem foco em contraste AA e acessibilidade.
+**Web (atomic design):** `apps/web/src/components/{atoms,molecules,organisms,templates}` e `apps/web/src/pages`. O design system (tokens claro/escuro e classes em camadas CSS) fica em `apps/web/src/styles/` e segue o **neobrutalismo**: bordas grossas, sombras sólidas deslocadas, cores chapadas e saturadas, fonte Space Grotesk e botões que "afundam" ao clicar. O texto sobre as cores vivas é sempre preto, e o foco de teclado é bem visível, para manter contraste AA e acessibilidade.
 
 ---
 

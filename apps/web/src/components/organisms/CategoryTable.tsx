@@ -106,7 +106,7 @@ function CategoryRow({
 
 export function CategoryTable({ categories, onRename, onDelete }: CategoryTableProps) {
   return (
-    <section role="table" aria-label="Suas categorias">
+    <section className="cat-table" role="table" aria-label="Suas categorias">
       <div className="cat-head" role="row">
         <span role="columnheader">Nome</span>
         <span role="columnheader">Concluídas</span>
