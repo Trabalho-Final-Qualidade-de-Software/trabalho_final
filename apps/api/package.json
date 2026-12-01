@@ -6,6 +6,7 @@
   "main": "dist/main.js",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "start:e2e": "tsx src/main.ts",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-migrations.mjs",
     "start": "node --env-file-if-exists=.env dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
