@@ -5,7 +5,7 @@ import { FixedClock } from "../../doubles/FixedClock.js";
 import { InMemoryCategoryRepository } from "../../doubles/InMemoryCategoryRepository.js";
 import { InMemoryTaskRepository } from "../../doubles/InMemoryTaskRepository.js";
 
-describe("TaskService", () => {
+describe("TaskService (fakes InMemoryTaskRepository e InMemoryCategoryRepository, stub FixedClock)", () => {
   const ANA = 1;
   const BRUNO = 2;
   let categories: InMemoryCategoryRepository;

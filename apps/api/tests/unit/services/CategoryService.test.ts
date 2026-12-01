@@ -4,7 +4,7 @@ import { ConflictError, NotFoundError } from "../../../src/domain/errors/AppErro
 import { FixedClock } from "../../doubles/FixedClock.js";
 import { InMemoryCategoryRepository } from "../../doubles/InMemoryCategoryRepository.js";
 
-describe("CategoryService (fake em memória)", () => {
+describe("CategoryService (fake InMemoryCategoryRepository, stub FixedClock)", () => {
   const ANA = 1;
   const BRUNO = 2;
   let service: CategoryService;
