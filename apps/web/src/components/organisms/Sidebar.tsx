@@ -27,7 +27,7 @@ export function Sidebar({ user, categories, onLogout, loggingOut }: SidebarProps
       </nav>
 
       {categories.length > 0 && (
-        <div className="sidebar__section" aria-label="Atalhos de categorias">
+        <nav className="sidebar__section" aria-label="Atalhos de categorias">
           <span className="sidebar__title">Categorias</span>
           {categories.map((category) => (
             <Link key={category.id} className="nav-item" to={`/?categoria=${category.id}`}>
@@ -36,7 +36,7 @@ export function Sidebar({ user, categories, onLogout, loggingOut }: SidebarProps
               <span className="nav-item__count">{category.taskCount}</span>
             </Link>
           ))}
-        </div>
+        </nav>
       )}
 
       <div className="sidebar__user">

@@ -26,7 +26,7 @@ export function CategoryForm({ submitting, error, onSubmit }: CategoryFormProps)
   };
 
   return (
-    <form className="field" noValidate onSubmit={handleSubmit} aria-label="Nova categoria">
+    <form className="field" noValidate onSubmit={handleSubmit} aria-label="Criar categoria">
       <Label htmlFor={id}>Nova categoria</Label>
       <div className="cat-new">
         <Input

@@ -19,7 +19,11 @@ export function StatsStrip({ summary, categoriesCount }: StatsStripProps) {
       <Stat
         label="Pendentes"
         value={summary.pending}
-        footer={summary.dueThisWeek > 0 ? `${summary.dueThisWeek} vencem em 7 dias` : "nada vence em 7 dias"}
+        footer={
+          summary.dueThisWeek === 0
+            ? "nada vence em 7 dias"
+            : `${summary.dueThisWeek} ${summary.dueThisWeek === 1 ? "vence" : "vencem"} em 7 dias`
+        }
       />
       <Stat
         label="Atrasadas"

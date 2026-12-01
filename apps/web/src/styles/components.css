@@ -279,7 +279,7 @@
     .app-layout .sidebar { position: static; height: auto; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-right: 0; border-bottom: 1px solid var(--color-border); }
     .sidebar__brand { margin-right: auto; }
     .sidebar nav { display: flex; gap: var(--space-1); }
-    .sidebar__section, .sidebar__user-name { display: none; }
+    .sidebar .sidebar__section, .sidebar__user-name { display: none; }
     .sidebar__user { margin: 0; padding: var(--space-1); }
     .page-header { padding: 0 var(--space-4); }
     .app-layout__content { padding: var(--space-5) var(--space-4) var(--space-10); gap: var(--space-6); }
@@ -291,8 +291,8 @@
     .row__main { grid-column: 2; flex-direction: column; gap: 2px; }
     .row__title { max-width: 100%; white-space: normal; }
     .row__desc { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .row > .prio, .row > .row__due { grid-column: 2; }
-    .row > .prio { grid-row: 2; }
+    .row > .row__prio, .row > .row__due { grid-column: 2; }
+    .row > .row__prio { grid-row: 2; }
     .row > .row__due { grid-row: 2; justify-self: end; }
     .row__actions { grid-column: 3; grid-row: 1; opacity: 1; }
     .form-grid { grid-template-columns: 1fr; }

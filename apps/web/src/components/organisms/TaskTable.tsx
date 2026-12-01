@@ -53,7 +53,7 @@ function TaskRow({
           <span className="muted">—</span>
         )}
       </span>
-      <span role="cell">
+      <span className="row__prio" role="cell">
         <PriorityIndicator priority={task.priority} />
       </span>
       <span className={cx("row__due", task.overdue && "row__due--overdue")} role="cell">
