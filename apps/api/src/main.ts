@@ -1,14 +1,23 @@
 import { createApp } from "./app.js";
-import { loadEnv } from "./config/env.js";
+import { loadEnv, shouldSeedDemoData } from "./config/env.js";
 import { buildContainer } from "./container.js";
 import { Migrator } from "./infrastructure/database/Migrator.js";
 import { SqliteDatabase } from "./infrastructure/database/SqliteDatabase.js";
 
 const env = loadEnv();
 const db = new SqliteDatabase(env.DATABASE_PATH);
-const applied = new Migrator(db).migrate();
+const migrator = new Migrator(db);
+
+const applied = migrator.migrate();
 if (applied.length > 0) {
   console.info(`Migrações aplicadas: ${applied.join(", ")}`);
+}
+
+if (shouldSeedDemoData(env)) {
+  const seeded = migrator.seed();
+  if (seeded.length > 0) {
+    console.info(`Dados de demonstração criados (${seeded.join(", ")}). Entre com test@email.com / senha.`);
+  }
 }
 
 const app = createApp(buildContainer({ env, db }));
