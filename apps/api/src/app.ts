@@ -1,0 +1,25 @@
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import express, { type Express } from "express";
+import helmet from "helmet";
+import type { Container } from "./container.js";
+import { createErrorHandler, notFoundHandler } from "./http/middlewares/errorHandler.js";
+
+export function createApp(container: Container): Express {
+  const app = express();
+
+  app.disable("x-powered-by");
+  app.use(helmet());
+  app.use(cors({ origin: container.env.CORS_ORIGIN, credentials: true }));
+  app.use(express.json({ limit: "100kb" }));
+  app.use(cookieParser());
+
+  app.get("/api/health", (_req, res) => {
+    res.json({ status: "ok" });
+  });
+
+  app.use(notFoundHandler);
+  app.use(createErrorHandler(container.env.NODE_ENV === "test" ? { error: () => {} } : console));
+
+  return app;
+}
