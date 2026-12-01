@@ -12,6 +12,7 @@ const envSchema = z.object({
     .int()
     .positive()
     .default(60 * 60 * 24 * 7),
+  BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(10),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
 });
 

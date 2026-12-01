@@ -16,7 +16,7 @@ export interface TestApp {
 
 export function createTestApp(): TestApp {
   const dir = mkdtempSync(join(tmpdir(), "afazer-test-"));
-  const env = loadEnv({ NODE_ENV: "test", DATABASE_PATH: join(dir, "test.sqlite") });
+  const env = loadEnv({ NODE_ENV: "test", DATABASE_PATH: join(dir, "test.sqlite"), BCRYPT_ROUNDS: "4" });
   const db = new SqliteDatabase(env.DATABASE_PATH);
   new Migrator(db).migrate();
   const container = buildContainer({ env, db });
