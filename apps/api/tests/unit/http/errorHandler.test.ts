@@ -26,7 +26,11 @@ describe("errorHandler (mock de Response, dummies de Request e next)", () => {
 
     expect(res.status).toHaveBeenCalledWith(422);
     expect(res.json).toHaveBeenCalledWith({
-      error: { code: "VALIDATION_ERROR", message: "Confira os campos.", details: { title: ["Muito curto."] } },
+      error: {
+        code: "VALIDATION_ERROR",
+        message: "Confira os campos.",
+        details: { title: ["Muito curto."] },
+      },
     });
   });
 

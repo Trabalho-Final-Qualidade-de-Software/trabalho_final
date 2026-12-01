@@ -105,7 +105,8 @@ export function DashboardPage() {
     [tasks, toolbar.status],
   );
 
-  const hasFilters = toolbar.search !== "" || toolbar.priority !== "" || toolbar.categoryId !== "" || toolbar.status !== "all";
+  const hasFilters =
+    toolbar.search !== "" || toolbar.priority !== "" || toolbar.categoryId !== "" || toolbar.status !== "all";
 
   const toggle = async (task: Task) => {
     const nextStatus = task.status === "done" ? "pending" : "done";

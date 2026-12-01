@@ -65,7 +65,8 @@ export class HttpClient {
 
     const data: unknown = await response.json().catch(() => null);
     if (!response.ok) {
-      const error = (data as { error?: { code?: string; message?: string; details?: FieldErrors } } | null)?.error;
+      const error = (data as { error?: { code?: string; message?: string; details?: FieldErrors } } | null)
+        ?.error;
       const apiError = new ApiError(
         response.status,
         error?.code ?? "UNKNOWN_ERROR",

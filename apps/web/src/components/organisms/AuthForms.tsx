@@ -91,7 +91,9 @@ export function RegisterForm({ submitting, error, fieldErrors = {}, onSubmit }: 
     <form noValidate onSubmit={handleSubmit} aria-label="Criar conta">
       {error && <Alert>{error}</Alert>}
       <FormField label="Nome" error={errors.name?.[0]}>
-        {(field) => <Input {...field} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />}
+        {(field) => (
+          <Input {...field} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+        )}
       </FormField>
       <FormField label="E-mail" error={errors.email?.[0]}>
         {(field) => (

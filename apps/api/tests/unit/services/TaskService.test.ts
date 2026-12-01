@@ -37,9 +37,14 @@ describe("TaskService (fakes InMemoryTaskRepository e InMemoryCategoryRepository
   it("recusa categoria de outro usuário com 422 INVALID_CATEGORY", () => {
     const deBruno = categories.create({ userId: BRUNO, name: "Trabalho", color: "sky" });
 
-    expect(() => service.create(ANA, { title: "Tarefa", categoryId: deBruno.id })).toThrowError(ValidationError);
     expect(() => service.create(ANA, { title: "Tarefa", categoryId: deBruno.id })).toThrowError(
-      expect.objectContaining({ code: "INVALID_CATEGORY", details: { categoryId: ["Escolha uma categoria válida."] } }),
+      ValidationError,
+    );
+    expect(() => service.create(ANA, { title: "Tarefa", categoryId: deBruno.id })).toThrowError(
+      expect.objectContaining({
+        code: "INVALID_CATEGORY",
+        details: { categoryId: ["Escolha uma categoria válida."] },
+      }),
     );
   });
 
@@ -53,7 +58,9 @@ describe("TaskService (fakes InMemoryTaskRepository e InMemoryCategoryRepository
       "Configurar Playwright",
       "Escrever testes do Playwright",
     ]);
-    expect(service.list(ANA, { status: "done" }).map((t) => t.title)).toEqual(["Escrever testes do Playwright"]);
+    expect(service.list(ANA, { status: "done" }).map((t) => t.title)).toEqual([
+      "Escrever testes do Playwright",
+    ]);
   });
 
   it("concluir grava completedAt com o instante do relógio e reabrir limpa", () => {

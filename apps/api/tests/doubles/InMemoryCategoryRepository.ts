@@ -26,7 +26,13 @@ export class InMemoryCategoryRepository implements ICategoryRepository {
   }
 
   create({ userId, name, color }: NewCategoryData): Category {
-    const category = new Category({ id: this.nextId++, userId, name, color, createdAt: new Date().toISOString() });
+    const category = new Category({
+      id: this.nextId++,
+      userId,
+      name,
+      color,
+      createdAt: new Date().toISOString(),
+    });
     this.items.set(category.id, category);
     return category;
   }

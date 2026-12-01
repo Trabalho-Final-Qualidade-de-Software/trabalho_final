@@ -32,7 +32,8 @@ function validate(values: TaskInput): FieldErrors {
   const title = values.title.trim();
   if (title.length < 3) errors.title = ["O título precisa ter pelo menos 3 caracteres."];
   else if (title.length > 120) errors.title = ["O título pode ter no máximo 120 caracteres."];
-  if (values.description.length > 500) errors.description = ["A descrição pode ter no máximo 500 caracteres."];
+  if (values.description.length > 500)
+    errors.description = ["A descrição pode ter no máximo 500 caracteres."];
   return errors;
 }
 
@@ -66,11 +67,18 @@ export function TaskForm({
   };
 
   const overdueNote =
-    values.dueDate && values.status !== "done" && values.dueDate < today ? describeOverdue(values.dueDate, today) : "";
+    values.dueDate && values.status !== "done" && values.dueDate < today
+      ? describeOverdue(values.dueDate, today)
+      : "";
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <form className="form" noValidate onSubmit={handleSubmit} aria-label={mode === "create" ? "Nova tarefa" : "Editar tarefa"}>
+    <form
+      className="form"
+      noValidate
+      onSubmit={handleSubmit}
+      aria-label={mode === "create" ? "Nova tarefa" : "Editar tarefa"}
+    >
       {error && <Alert>{error}</Alert>}
       {!error && hasErrors && <Alert>Corrija o campo destacado para salvar.</Alert>}
 

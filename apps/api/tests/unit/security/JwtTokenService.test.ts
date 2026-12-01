@@ -13,7 +13,9 @@ describe("JwtTokenService (sem dublês: classe pura)", () => {
   });
 
   it("recusa token assinado com outro segredo (401 INVALID_TOKEN)", () => {
-    const forged = new JwtTokenService("outro-segredo-qualquer-com-32-caracteres!!", 3600).sign({ userId: 1 });
+    const forged = new JwtTokenService("outro-segredo-qualquer-com-32-caracteres!!", 3600).sign({
+      userId: 1,
+    });
     expect(() => service.verify(forged)).toThrowError(expect.objectContaining({ code: "INVALID_TOKEN" }));
   });
 

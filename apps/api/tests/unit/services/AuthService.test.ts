@@ -104,7 +104,9 @@ describe("AuthService (mock do IUserRepository, stub do IPasswordHasher, spy no 
       users.findByEmail.mockReturnValue(null);
       const compareSpy = vi.spyOn(stubHasher, "compare");
 
-      await expect(service.login({ email: "ninguem@exemplo.com", password: "Senha123" })).rejects.toMatchObject({
+      await expect(
+        service.login({ email: "ninguem@exemplo.com", password: "Senha123" }),
+      ).rejects.toMatchObject({
         code: "INVALID_CREDENTIALS",
         message: "E-mail ou senha inválidos.",
       });

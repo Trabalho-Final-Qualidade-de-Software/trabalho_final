@@ -66,7 +66,11 @@ function CategoryRow({
         </span>
       )}
       <span className="cat-row__progress" role="cell">
-        <ProgressBar value={percent} label={`Concluídas em ${category.name}`} color={CATEGORY_COLOR_TOKEN[category.color]} />
+        <ProgressBar
+          value={percent}
+          label={`Concluídas em ${category.name}`}
+          color={CATEGORY_COLOR_TOKEN[category.color]}
+        />
         {category.doneCount}/{category.taskCount}
       </span>
       <span className="muted num" style={{ fontSize: "var(--text-sm)" }} role="cell">
@@ -87,7 +91,14 @@ function CategoryRow({
             }}
           />
         )}
-        <Button variant="ghost" size="sm" iconOnly icon="trash" aria-label={`Excluir ${category.name}`} onClick={onDelete} />
+        <Button
+          variant="ghost"
+          size="sm"
+          iconOnly
+          icon="trash"
+          aria-label={`Excluir ${category.name}`}
+          onClick={onDelete}
+        />
       </div>
     </div>
   );
@@ -105,7 +116,12 @@ export function CategoryTable({ categories, onRename, onDelete }: CategoryTableP
         </span>
       </div>
       {categories.map((category) => (
-        <CategoryRow key={category.id} category={category} onRename={onRename} onDelete={() => onDelete(category)} />
+        <CategoryRow
+          key={category.id}
+          category={category}
+          onRename={onRename}
+          onDelete={() => onDelete(category)}
+        />
       ))}
     </section>
   );

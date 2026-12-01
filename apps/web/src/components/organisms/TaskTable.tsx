@@ -61,10 +61,21 @@ function TaskRow({
         {task.overdue && <span className="sr-only"> (atrasada)</span>}
       </span>
       <div className="row__actions" role="cell">
-        <Link className="btn btn--ghost btn--icon btn--sm" to={`/tarefas/${task.id}`} aria-label={`Editar: ${task.title}`}>
+        <Link
+          className="btn btn--ghost btn--icon btn--sm"
+          to={`/tarefas/${task.id}`}
+          aria-label={`Editar: ${task.title}`}
+        >
           <Icon name="edit" />
         </Link>
-        <Button variant="ghost" size="sm" iconOnly icon="trash" aria-label={`Excluir: ${task.title}`} onClick={onDelete} />
+        <Button
+          variant="ghost"
+          size="sm"
+          iconOnly
+          icon="trash"
+          aria-label={`Excluir: ${task.title}`}
+          onClick={onDelete}
+        />
       </div>
     </div>
   );

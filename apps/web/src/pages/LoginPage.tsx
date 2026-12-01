@@ -31,7 +31,9 @@ export function LoginPage() {
     <AuthLayout
       title="Entrar"
       description={
-        sessionExpired ? "Sua sessão expirou. Entre novamente para continuar." : "Use seu e-mail e senha para acessar suas tarefas."
+        sessionExpired
+          ? "Sua sessão expirou. Entre novamente para continuar."
+          : "Use seu e-mail e senha para acessar suas tarefas."
       }
       footer={
         <>

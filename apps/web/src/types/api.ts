@@ -2,7 +2,15 @@ export type Priority = "low" | "medium" | "high";
 export type TaskStatus = "pending" | "done";
 export type CategoryColor = "blue" | "sky" | "green" | "amber" | "rose" | "violet" | "slate";
 
-export const CATEGORY_COLORS: readonly CategoryColor[] = ["blue", "sky", "green", "amber", "rose", "violet", "slate"];
+export const CATEGORY_COLORS: readonly CategoryColor[] = [
+  "blue",
+  "sky",
+  "green",
+  "amber",
+  "rose",
+  "violet",
+  "slate",
+];
 export const PRIORITIES: readonly Priority[] = ["low", "medium", "high"];
 
 export interface User {

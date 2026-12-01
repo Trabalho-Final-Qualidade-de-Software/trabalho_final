@@ -26,7 +26,9 @@ export default defineConfig({
     screenshot: "on",
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 820 } } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 820 } } },
+  ],
   webServer: [
     {
       command: "npm run start:e2e -w @afazer/api",

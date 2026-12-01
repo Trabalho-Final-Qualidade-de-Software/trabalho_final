@@ -8,7 +8,11 @@ interface ProgressBarProps {
 
 export function ProgressBar({ value, label, color }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
-  const style = { "--value": `${clamped}%`, display: "block", ...(color ? { background: color } : {}) } as CSSProperties;
+  const style = {
+    "--value": `${clamped}%`,
+    display: "block",
+    ...(color ? { background: color } : {}),
+  } as CSSProperties;
   return (
     <span
       className="progress"

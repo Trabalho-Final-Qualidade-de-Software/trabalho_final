@@ -1,5 +1,9 @@
 import { Task } from "../../src/domain/entities/Task.js";
-import type { ITaskRepository, NewTaskData, TaskFilters } from "../../src/domain/repositories/ITaskRepository.js";
+import type {
+  ITaskRepository,
+  NewTaskData,
+  TaskFilters,
+} from "../../src/domain/repositories/ITaskRepository.js";
 
 export class InMemoryTaskRepository implements ITaskRepository {
   private readonly items = new Map<number, Task>();

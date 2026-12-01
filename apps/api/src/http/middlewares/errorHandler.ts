@@ -19,7 +19,9 @@ export function createErrorHandler(logger: Pick<Console, "error"> = console): Er
     }
 
     if (isBodyParserError(err) && err.type === "entity.parse.failed") {
-      res.status(400).json({ error: { code: "INVALID_JSON", message: "O corpo da requisição não é um JSON válido." } });
+      res
+        .status(400)
+        .json({ error: { code: "INVALID_JSON", message: "O corpo da requisição não é um JSON válido." } });
       return;
     }
 

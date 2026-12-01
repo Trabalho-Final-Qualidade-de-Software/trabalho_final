@@ -85,7 +85,12 @@ export class Task {
   }
 
   isDueWithin(today: string, lastDay: string): boolean {
-    return !this.isDone && this.props.dueDate !== null && this.props.dueDate >= today && this.props.dueDate <= lastDay;
+    return (
+      !this.isDone &&
+      this.props.dueDate !== null &&
+      this.props.dueDate >= today &&
+      this.props.dueDate <= lastDay
+    );
   }
 
   complete(now: Date): void {

@@ -91,7 +91,11 @@ export function TaskFormPage() {
   return (
     <WorkspaceLayout
       narrow
-      header={<PageHeader title={<Breadcrumb items={[{ label: "Tarefas", to: "/" }, { label: task?.title ?? title }]} />} />}
+      header={
+        <PageHeader
+          title={<Breadcrumb items={[{ label: "Tarefas", to: "/" }, { label: task?.title ?? title }]} />}
+        />
+      }
     >
       <PageIntro title={title} />
       {loadError ? (

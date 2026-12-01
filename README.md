@@ -2,11 +2,11 @@
 
 Gerenciador de tarefas com estratégia de testes cobrindo os três níveis da Pirâmide de Testes: **Unitários**, **Integração** e **Ponta a Ponta (E2E)**.
 
-| Nível | Testes | Ferramentas |
-|---|---|---|
-| Unitário | **49** (40 na API + 9 no web) | Vitest, com mock, stub, spy, fake e dummy |
-| Integração | **31** | Vitest + Supertest + SQLite real |
-| E2E | **7 cenários** | Playwright (Chromium), com vídeo e screenshot |
+| Nível      | Testes                        | Ferramentas                                   |
+| ---------- | ----------------------------- | --------------------------------------------- |
+| Unitário   | **49** (40 na API + 9 no web) | Vitest, com mock, stub, spy, fake e dummy     |
+| Integração | **31**                        | Vitest + Supertest + SQLite real              |
+| E2E        | **7 cenários**                | Playwright (Chromium), com vídeo e screenshot |
 
 Cobertura da API (unitários + integração): **95% das instruções e 97% das linhas** (`npm run test:coverage`).
 
@@ -14,11 +14,11 @@ Cobertura da API (unitários + integração): **95% das instruções e 97% das l
 
 ## 1. Identificação da Equipe
 
-| Nome completo | Matrícula | Responsabilidade |
-|---------------|-----------|------------------|
-| _a definir_   | _a definir_ | _a definir_    |
-| _a definir_   | _a definir_ | _a definir_    |
-| _a definir_   | _a definir_ | _a definir_    |
+| Nome completo | Matrícula   | Responsabilidade |
+| ------------- | ----------- | ---------------- |
+| _a definir_   | _a definir_ | _a definir_      |
+| _a definir_   | _a definir_ | _a definir_      |
+| _a definir_   | _a definir_ | _a definir_      |
 
 ---
 
@@ -72,36 +72,36 @@ http (rotas → middlewares → controllers → schemas zod)
 
 ### Unitários (49)
 
-| Nível do Teste | Arquivo/Classe de Teste | O que está sendo validado | Dublê/Ferramenta utilizada |
-|----------------|-------------------------|---------------------------|----------------------------|
-| Unitário | `apps/api/tests/unit/services/AuthService.test.ts` (5) | Cadastro com e-mail normalizado e hash da senha; e-mail duplicado (409); login correto; senha errada e e-mail inexistente com a mesma mensagem (401) | **Mock** (`vi.fn` no `IUserRepository`), **Stub** (`IPasswordHasher` com respostas prontas), **Spy** (`vi.spyOn` no `JwtTokenService` real) · Vitest |
-| Unitário | `apps/api/tests/unit/services/TaskService.test.ts` (6) | Valores padrão; atraso pelo relógio; categoria de outro usuário (422); filtro por status e busca; conclusão e reabertura; isolamento entre usuários (404) | **Fake** (`InMemoryTaskRepository`, `InMemoryCategoryRepository`), **Stub** (`FixedClock`) · Vitest |
-| Unitário | `apps/api/tests/unit/services/CategoryService.test.ts` (5) | Nome único sem diferenciar maiúsculas; mesmo nome em usuários diferentes; renomear; categoria de outro usuário (404) | **Fake** (`InMemoryCategoryRepository`), **Stub** (`FixedClock`) · Vitest |
-| Unitário | `apps/api/tests/unit/services/DashboardService.test.ts` (4) | Métricas sem tarefas (sem divisão por zero); atrasadas e janela de 7 dias; taxa arredondada; só tarefas do usuário | **Fake** (`InMemoryTaskRepository`), **Stub** (`FixedClock`) · Vitest |
-| Unitário | `apps/api/tests/unit/domain/Task.test.ts` (9) | Regra de atraso (antes, no dia e depois do prazo); concluir, reabrir e idempotência; ordenação da lista | Sem dublês (entidade pura) · Vitest `it.each` |
-| Unitário | `apps/api/tests/unit/security/JwtTokenService.test.ts` (4) | Assinar e verificar; token de outro segredo; token expirado; algoritmo `none` recusado | Sem dublês · Vitest |
-| Unitário | `apps/api/tests/unit/http/errorHandler.test.ts` (3) | `AppError` vira status e corpo padrão; 409; erro inesperado vira 500 sem vazar detalhes | **Mock** (`Response` com `vi.fn`), **Dummy** (`Request` e `next`) · Vitest |
-| Unitário | `apps/api/tests/unit/config/env.test.ts` (4) | Quando criar os dados de demonstração: padrão por ambiente, desligar pela variável, **nunca em produção**, valor inválido recusado | Sem dublês (função pura) · Vitest |
-| Unitário | `apps/web/src/lib/format.test.ts` (9) | Prazo relativo ("Hoje", "Amanhã", "Ontem"), dias de atraso, iniciais, plural e data local | Sem dublês · Vitest |
+| Nível do Teste | Arquivo/Classe de Teste                                     | O que está sendo validado                                                                                                                                 | Dublê/Ferramenta utilizada                                                                                                                           |
+| -------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unitário       | `apps/api/tests/unit/services/AuthService.test.ts` (5)      | Cadastro com e-mail normalizado e hash da senha; e-mail duplicado (409); login correto; senha errada e e-mail inexistente com a mesma mensagem (401)      | **Mock** (`vi.fn` no `IUserRepository`), **Stub** (`IPasswordHasher` com respostas prontas), **Spy** (`vi.spyOn` no `JwtTokenService` real) · Vitest |
+| Unitário       | `apps/api/tests/unit/services/TaskService.test.ts` (6)      | Valores padrão; atraso pelo relógio; categoria de outro usuário (422); filtro por status e busca; conclusão e reabertura; isolamento entre usuários (404) | **Fake** (`InMemoryTaskRepository`, `InMemoryCategoryRepository`), **Stub** (`FixedClock`) · Vitest                                                  |
+| Unitário       | `apps/api/tests/unit/services/CategoryService.test.ts` (5)  | Nome único sem diferenciar maiúsculas; mesmo nome em usuários diferentes; renomear; categoria de outro usuário (404)                                      | **Fake** (`InMemoryCategoryRepository`), **Stub** (`FixedClock`) · Vitest                                                                            |
+| Unitário       | `apps/api/tests/unit/services/DashboardService.test.ts` (4) | Métricas sem tarefas (sem divisão por zero); atrasadas e janela de 7 dias; taxa arredondada; só tarefas do usuário                                        | **Fake** (`InMemoryTaskRepository`), **Stub** (`FixedClock`) · Vitest                                                                                |
+| Unitário       | `apps/api/tests/unit/domain/Task.test.ts` (9)               | Regra de atraso (antes, no dia e depois do prazo); concluir, reabrir e idempotência; ordenação da lista                                                   | Sem dublês (entidade pura) · Vitest `it.each`                                                                                                        |
+| Unitário       | `apps/api/tests/unit/security/JwtTokenService.test.ts` (4)  | Assinar e verificar; token de outro segredo; token expirado; algoritmo `none` recusado                                                                    | Sem dublês · Vitest                                                                                                                                  |
+| Unitário       | `apps/api/tests/unit/http/errorHandler.test.ts` (3)         | `AppError` vira status e corpo padrão; 409; erro inesperado vira 500 sem vazar detalhes                                                                   | **Mock** (`Response` com `vi.fn`), **Dummy** (`Request` e `next`) · Vitest                                                                           |
+| Unitário       | `apps/api/tests/unit/config/env.test.ts` (4)                | Quando criar os dados de demonstração: padrão por ambiente, desligar pela variável, **nunca em produção**, valor inválido recusado                        | Sem dublês (função pura) · Vitest                                                                                                                    |
+| Unitário       | `apps/web/src/lib/format.test.ts` (9)                       | Prazo relativo ("Hoje", "Amanhã", "Ontem"), dias de atraso, iniciais, plural e data local                                                                 | Sem dublês · Vitest                                                                                                                                  |
 
 ### Integração (31), com rotas, banco SQLite real e middleware de autenticação
 
-| Nível do Teste | Arquivo/Classe de Teste | O que está sendo validado | Dublê/Ferramenta utilizada |
-|----------------|-------------------------|---------------------------|----------------------------|
-| Integração | `apps/api/tests/integration/auth.test.ts` (8) | Cadastro grava no banco (senha em bcrypt) e define cookie `httpOnly`; `/me` com sessão; login inválido (401); **middleware**: sem cookie (401 `UNAUTHENTICATED`) e token adulterado (401 `INVALID_TOKEN`); e-mail duplicado (409); senha fraca (422); logout | Supertest (`request.agent` mantém o cookie) + SQLite real em diretório temporário |
-| Integração | `apps/api/tests/integration/tasks.test.ts` (5) | Rotas exigem sessão; CRUD completo persistido; filtros, busca e escape de `%`; isolamento entre usuários (404); validação (título, data inválida, categoria alheia) | Supertest + SQLite real; **Stub** só do relógio (`FixedClock`) |
-| Integração | `apps/api/tests/integration/categories.test.ts` (6) | Sessão obrigatória; CRUD com contagens calculadas por SQL; `ON DELETE SET NULL` mantém a tarefa; nome duplicado (409); cor inválida (422); categoria de outro usuário (404) | Supertest + SQLite real |
-| Integração | `apps/api/tests/integration/dashboard.test.ts` (2) | Resumo exige sessão; métricas mudam ao criar e concluir tarefas | Supertest + SQLite real + `FixedClock` |
-| Integração | `apps/api/tests/integration/seed.test.ts` (6) | Migrações de seed criam só o usuário de teste, com categorias e tarefas; login `test@email.com` e métricas do painel; senha errada recusada; conta nova não vê os dados de teste; rodar de novo não duplica; sem seed o banco nasce vazio | Supertest + SQLite real |
-| Integração | `apps/api/tests/integration/health.test.ts` (4) | Saúde da API; 404 padrão; JSON malformado (400); migrações criam as tabelas | Supertest + SQLite real |
+| Nível do Teste | Arquivo/Classe de Teste                             | O que está sendo validado                                                                                                                                                                                                                                    | Dublê/Ferramenta utilizada                                                        |
+| -------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Integração     | `apps/api/tests/integration/auth.test.ts` (8)       | Cadastro grava no banco (senha em bcrypt) e define cookie `httpOnly`; `/me` com sessão; login inválido (401); **middleware**: sem cookie (401 `UNAUTHENTICATED`) e token adulterado (401 `INVALID_TOKEN`); e-mail duplicado (409); senha fraca (422); logout | Supertest (`request.agent` mantém o cookie) + SQLite real em diretório temporário |
+| Integração     | `apps/api/tests/integration/tasks.test.ts` (5)      | Rotas exigem sessão; CRUD completo persistido; filtros, busca e escape de `%`; isolamento entre usuários (404); validação (título, data inválida, categoria alheia)                                                                                          | Supertest + SQLite real; **Stub** só do relógio (`FixedClock`)                    |
+| Integração     | `apps/api/tests/integration/categories.test.ts` (6) | Sessão obrigatória; CRUD com contagens calculadas por SQL; `ON DELETE SET NULL` mantém a tarefa; nome duplicado (409); cor inválida (422); categoria de outro usuário (404)                                                                                  | Supertest + SQLite real                                                           |
+| Integração     | `apps/api/tests/integration/dashboard.test.ts` (2)  | Resumo exige sessão; métricas mudam ao criar e concluir tarefas                                                                                                                                                                                              | Supertest + SQLite real + `FixedClock`                                            |
+| Integração     | `apps/api/tests/integration/seed.test.ts` (6)       | Migrações de seed criam só o usuário de teste, com categorias e tarefas; login `test@email.com` e métricas do painel; senha errada recusada; conta nova não vê os dados de teste; rodar de novo não duplica; sem seed o banco nasce vazio                    | Supertest + SQLite real                                                           |
+| Integração     | `apps/api/tests/integration/health.test.ts` (4)     | Saúde da API; 404 padrão; JSON malformado (400); migrações criam as tabelas                                                                                                                                                                                  | Supertest + SQLite real                                                           |
 
 ### E2E (7 cenários), com evidências em vídeo e screenshot
 
-| Nível do Teste | Arquivo/Classe de Teste | O que está sendo validado | Dublê/Ferramenta utilizada |
-|----------------|-------------------------|---------------------------|----------------------------|
-| E2E | `e2e/critical-path.spec.ts` | **Caminho crítico completo:** acesso sem sessão → cadastro → painel vazio → criar categoria → criar tarefa (alta, atrasada) → resumo → concluir → editar e reabrir → excluir com confirmação → sair | Playwright (Chromium), vídeo e 8 screenshots nomeados |
-| E2E | `e2e/auth-errors.spec.ts` | **Fluxos de erro:** login com senha errada; rota privada sem sessão volta ao destino depois do login; cadastro com senha fraca e e-mail duplicado | Playwright, vídeo e screenshot |
-| E2E | `e2e/tasks.spec.ts` | Título curto não cria a tarefa (erro no campo); abas, busca e filtros na URL; nome de categoria repetido; excluir categoria mantém a tarefa | Playwright, vídeo e screenshot; dados preparados pela API (`page.request`) |
+| Nível do Teste | Arquivo/Classe de Teste     | O que está sendo validado                                                                                                                                                                           | Dublê/Ferramenta utilizada                                                 |
+| -------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| E2E            | `e2e/critical-path.spec.ts` | **Caminho crítico completo:** acesso sem sessão → cadastro → painel vazio → criar categoria → criar tarefa (alta, atrasada) → resumo → concluir → editar e reabrir → excluir com confirmação → sair | Playwright (Chromium), vídeo e 8 screenshots nomeados                      |
+| E2E            | `e2e/auth-errors.spec.ts`   | **Fluxos de erro:** login com senha errada; rota privada sem sessão volta ao destino depois do login; cadastro com senha fraca e e-mail duplicado                                                   | Playwright, vídeo e screenshot                                             |
+| E2E            | `e2e/tasks.spec.ts`         | Título curto não cria a tarefa (erro no campo); abas, busca e filtros na URL; nome de categoria repetido; excluir categoria mantém a tarefa                                                         | Playwright, vídeo e screenshot; dados preparados pela API (`page.request`) |
 
 > **Bug encontrado pela suíte:** o cenário "rota privada sem sessão" mostrou que, depois do login, o app ia para `/` em vez da página que o usuário tentou abrir. A correção está no commit `fix(web): volta para a pagina de destino depois do login`.
 
@@ -143,8 +143,8 @@ npm run dev
 
 Em desenvolvimento, a API aplica **migrações de seed** (`apps/api/src/infrastructure/database/migrations/seeds/`) logo depois das migrações de esquema, e a plataforma já abre preenchida com um único usuário de teste:
 
-| E-mail | Senha | O que tem |
-|---|---|---|
+| E-mail           | Senha   | O que tem                                                                  |
+| ---------------- | ------- | -------------------------------------------------------------------------- |
 | `test@email.com` | `senha` | 4 categorias e 12 tarefas: 3 concluídas, 2 atrasadas, 3 vencendo em 7 dias |
 
 - A senha `senha` não segue a regra do cadastro (8+ caracteres com letras e números) de propósito: a conta é criada direto no banco, só para desenvolvimento. Quem se cadastra pela tela continua sujeito à regra.

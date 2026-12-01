@@ -26,7 +26,10 @@ test("caminho crítico: do cadastro à exclusão de uma tarefa", async ({ page }
   });
 
   await test.step("criar a categoria Faculdade", async () => {
-    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Categorias" }).click();
+    await page
+      .getByRole("navigation", { name: "Principal" })
+      .getByRole("link", { name: "Categorias" })
+      .click();
     await page.getByLabel("Nova categoria").fill("Faculdade");
     await page.getByRole("radio", { name: "Azul" }).check();
     await page.getByRole("button", { name: "Adicionar" }).click();
@@ -81,7 +84,9 @@ test("caminho crítico: do cadastro à exclusão de uma tarefa", async ({ page }
     await page.getByRole("button", { name: "Salvar" }).click();
 
     await expect(page.getByText("Tarefa salva.")).toBeVisible();
-    await expect(page.getByRole("checkbox", { name: "Concluir: Entregar relatório final" })).not.toBeChecked();
+    await expect(
+      page.getByRole("checkbox", { name: "Concluir: Entregar relatório final" }),
+    ).not.toBeChecked();
   });
 
   await test.step("excluir com confirmação", async () => {

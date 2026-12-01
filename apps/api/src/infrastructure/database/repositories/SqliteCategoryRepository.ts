@@ -1,4 +1,8 @@
-import { Category, type CategoryColor, type CategoryWithStatsDTO } from "../../../domain/entities/Category.js";
+import {
+  Category,
+  type CategoryColor,
+  type CategoryWithStatsDTO,
+} from "../../../domain/entities/Category.js";
 import type {
   CategoryChanges,
   ICategoryRepository,
@@ -82,7 +86,9 @@ export class SqliteCategoryRepository implements ICategoryRepository {
   }
 
   delete(userId: number, id: number): boolean {
-    const result = this.db.connection.prepare("DELETE FROM categories WHERE id = ? AND user_id = ?").run(id, userId);
+    const result = this.db.connection
+      .prepare("DELETE FROM categories WHERE id = ? AND user_id = ?")
+      .run(id, userId);
     return Number(result.changes) > 0;
   }
 
