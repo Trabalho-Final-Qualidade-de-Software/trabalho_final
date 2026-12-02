@@ -12,7 +12,7 @@ test.describe("Fluxos de erro de autenticação", () => {
 
     await page.goto("/login");
     await page.getByLabel("E-mail").fill(user.email);
-    await page.getByLabel("Senha").fill("SenhaErrada9");
+    await page.getByLabel("Senha", { exact: true }).fill("SenhaErrada9");
     await page.getByRole("button", { name: "Entrar" }).click();
 
     const alert = page.getByRole("alert");
@@ -20,7 +20,7 @@ test.describe("Fluxos de erro de autenticação", () => {
     await expect(page).toHaveURL(/\/login$/);
     await evidence(page, "login-senha-errada", (n) => testInfo.outputPath(n));
 
-    await page.getByLabel("Senha").fill(user.password);
+    await page.getByLabel("Senha", { exact: true }).fill(user.password);
     await page.getByRole("button", { name: "Entrar" }).click();
     await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
   });
@@ -38,7 +38,7 @@ test.describe("Fluxos de erro de autenticação", () => {
     await evidence(page, "rota-privada-sem-sessao", (n) => testInfo.outputPath(n));
 
     await page.getByLabel("E-mail").fill(user.email);
-    await page.getByLabel("Senha").fill(user.password);
+    await page.getByLabel("Senha", { exact: true }).fill(user.password);
     await page.getByRole("button", { name: "Entrar" }).click();
     await expect(page).toHaveURL(/\/categorias$/);
   });
@@ -54,12 +54,12 @@ test.describe("Fluxos de erro de autenticação", () => {
     await page.goto("/cadastro");
     await page.getByLabel("Nome").fill("Outra Pessoa");
     await page.getByLabel("E-mail").fill(existing.email);
-    await page.getByLabel("Senha").fill("abc");
+    await page.getByLabel("Senha", { exact: true }).fill("abc");
     await page.getByRole("button", { name: "Criar conta" }).click();
     await expect(page.getByText("A senha precisa ter pelo menos 8 caracteres.")).toBeVisible();
-    await expect(page.getByLabel("Senha")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel("Senha", { exact: true })).toHaveAttribute("aria-invalid", "true");
 
-    await page.getByLabel("Senha").fill("Senha123");
+    await page.getByLabel("Senha", { exact: true }).fill("Senha123");
     await page.getByRole("button", { name: "Criar conta" }).click();
     await expect(page.getByRole("alert")).toHaveText("Já existe uma conta com este e-mail.");
     await expect(page).toHaveURL(/\/cadastro$/);

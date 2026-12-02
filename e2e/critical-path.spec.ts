@@ -15,7 +15,7 @@ test("caminho crítico: do cadastro à exclusão de uma tarefa", async ({ page }
     await page.getByRole("link", { name: "Criar conta" }).click();
     await page.getByLabel("Nome").fill(user.name);
     await page.getByLabel("E-mail").fill(user.email);
-    await page.getByLabel("Senha").fill(user.password);
+    await page.getByLabel("Senha", { exact: true }).fill(user.password);
     await shot("01-cadastro");
     await page.getByRole("button", { name: "Criar conta" }).click();
 
