@@ -24,7 +24,7 @@ Cobertura da API (unitários + integração): **95% das instruções e 97% das l
 
 ## 2. Descrição do Sistema
 
-O **Afazer** permite que cada pessoa usuária gerencie suas próprias tarefas de forma independente, dividindo tudo por categorias, prioridades e prazos, com acompanhamento geral em um painel de métricas. As informações de uma conta ficam isoladas das demais.
+O **Afazer** possibilita que cada usuário organize e administre suas próprias tarefas de maneira independente, separando-as por categorias, níveis de prioridade e prazos. Além disso, oferece um painel de métricas para acompanhar o desempenho geral. Os dados de cada conta permanecem privados e separados dos demais usuários.
 
 **Módulos implementados:**
 
