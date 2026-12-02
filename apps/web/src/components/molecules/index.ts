@@ -3,6 +3,7 @@ export { Breadcrumb, type Crumb } from "./Breadcrumb";
 export { EmptyState } from "./EmptyState";
 export { FormField, type FieldControlProps } from "./FormField";
 export { NavItem } from "./NavItem";
+export { PasswordInput } from "./PasswordInput";
 export { SearchInput } from "./SearchInput";
 export { SegmentedControl, type SegmentOption } from "./SegmentedControl";
 export { Stat } from "./Stat";

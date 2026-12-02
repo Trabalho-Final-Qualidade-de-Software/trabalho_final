@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { FieldErrors } from "../../types/api";
 import { Button, Input } from "../atoms";
-import { Alert, FormField } from "../molecules";
+import { Alert, FormField, PasswordInput } from "../molecules";
 
 interface LoginFormProps {
   submitting: boolean;
@@ -36,9 +36,8 @@ export function LoginForm({ submitting, error, onSubmit }: LoginFormProps) {
       </FormField>
       <FormField label="Senha">
         {(field) => (
-          <Input
+          <PasswordInput
             {...field}
-            type="password"
             autoComplete="current-password"
             required
             value={password}
@@ -109,9 +108,8 @@ export function RegisterForm({ submitting, error, fieldErrors = {}, onSubmit }: 
       </FormField>
       <FormField label="Senha" hint={PASSWORD_HINT} error={errors.password?.[0]}>
         {(field) => (
-          <Input
+          <PasswordInput
             {...field}
-            type="password"
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
