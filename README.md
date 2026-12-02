@@ -24,7 +24,7 @@ Cobertura da API (unitários + integração): **95% das instruções e 97% das l
 
 ## 2. Descrição do Sistema
 
-O **Afazer** é um gerenciador de tarefas pessoal. Cada usuário cria sua conta, organiza as tarefas em categorias, define prioridade e prazo e acompanha o progresso num painel de métricas. Os dados de um usuário nunca aparecem para outro.
+O **Afazer** permite que cada pessoa usuária gerencie suas próprias tarefas de forma independente, dividindo tudo por categorias, prioridades e prazos, com acompanhamento geral em um painel de métricas. As informações de uma conta ficam isoladas das demais.
 
 **Módulos implementados:**
 
