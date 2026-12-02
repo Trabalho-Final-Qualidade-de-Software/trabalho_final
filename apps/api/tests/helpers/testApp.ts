@@ -18,11 +18,21 @@ export interface TestApp {
 export interface TestAppOptions {
   today?: string;
   seed?: boolean;
+  env?: Record<string, string>;
 }
 
-export function createTestApp({ today = "2026-12-01", seed = false }: TestAppOptions = {}): TestApp {
+export function createTestApp({
+  today = "2026-12-01",
+  seed = false,
+  env: envOverrides = {},
+}: TestAppOptions = {}): TestApp {
   const dir = mkdtempSync(join(tmpdir(), "afazer-test-"));
-  const env = loadEnv({ NODE_ENV: "test", DATABASE_PATH: join(dir, "test.sqlite"), BCRYPT_ROUNDS: "4" });
+  const env = loadEnv({
+    NODE_ENV: "test",
+    DATABASE_PATH: join(dir, "test.sqlite"),
+    BCRYPT_ROUNDS: "4",
+    ...envOverrides,
+  });
   const db = new SqliteDatabase(env.DATABASE_PATH);
   const migrator = new Migrator(db);
   migrator.migrate();

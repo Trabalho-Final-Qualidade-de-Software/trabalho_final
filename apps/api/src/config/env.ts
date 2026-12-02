@@ -14,6 +14,12 @@ const envSchema = z.object({
     .default(60 * 60 * 24 * 7),
   BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(10),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
+  LOGIN_RATE_LIMIT_WINDOW_MS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(15 * 60 * 1000),
+  LOGIN_RATE_LIMIT_MAX_ATTEMPTS: z.coerce.number().int().positive().default(10),
   SEED_DEMO_DATA: z
     .enum(["true", "false"], { error: "SEED_DEMO_DATA deve ser true ou false." })
     .transform((value) => value === "true")

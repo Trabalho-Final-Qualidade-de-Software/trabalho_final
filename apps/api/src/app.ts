@@ -22,8 +22,8 @@ export function createApp(container: Container): Express {
     res.json({ status: "ok" });
   });
 
-  const { controllers, authenticate } = container;
-  app.use("/api/auth", authRoutes(controllers.auth, authenticate));
+  const { controllers, authenticate, loginRateLimiter } = container;
+  app.use("/api/auth", authRoutes(controllers.auth, authenticate, loginRateLimiter));
   app.use("/api/categories", categoryRoutes(controllers.categories, authenticate));
   app.use("/api/tasks", taskRoutes(controllers.tasks, authenticate));
   app.use("/api/dashboard", dashboardRoutes(controllers.dashboard, authenticate));

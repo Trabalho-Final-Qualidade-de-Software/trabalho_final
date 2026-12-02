@@ -5,7 +5,7 @@ Gerenciador de tarefas com estratégia de testes cobrindo os três níveis da Pi
 | Nível      | Testes                        | Ferramentas                                   |
 | ---------- | ----------------------------- | --------------------------------------------- |
 | Unitário   | **49** (40 na API + 9 no web) | Vitest, com mock, stub, spy, fake e dummy     |
-| Integração | **31**                        | Vitest + Supertest + SQLite real              |
+| Integração | **33**                        | Vitest + Supertest + SQLite real              |
 | E2E        | **7 cenários**                | Playwright (Chromium), com vídeo e screenshot |
 
 Cobertura da API (unitários + integração): **95% das instruções e 97% das linhas** (`npm run test:coverage`).
@@ -30,7 +30,7 @@ O **Afazer** é um gerenciador de tarefas pessoal. Cada usuário cria sua conta,
 
 - **Módulo 1 · Tarefas:** criar, listar, editar, concluir, reabrir e excluir tarefas, com título, descrição, prioridade (baixa, média, alta), prazo e categoria. Inclui filtros por status, prioridade e categoria, busca por título, cálculo de atraso e um painel de métricas (total, pendentes, atrasadas, que vencem em 7 dias e taxa de conclusão).
 - **Módulo 2 · Categorias:** CRUD de categorias com cor e nome único por usuário (sem diferenciar maiúsculas), além de contagem de tarefas, concluídas e atrasadas. Excluir uma categoria mantém as tarefas, que ficam sem categoria.
-- **Autenticação:** cadastro, login, logout e sessão com JWT em cookie `httpOnly`, protegida por middleware.
+- **Autenticação:** cadastro, login, logout e sessão com JWT em cookie `httpOnly`, protegida por middleware. O login tem limite de tentativas por IP (`express-rate-limit`), contra força bruta.
 
 **Telas / rotas navegáveis:**
 
@@ -84,16 +84,17 @@ http (rotas → middlewares → controllers → schemas zod)
 | Unitário       | `apps/api/tests/unit/config/env.test.ts` (4)                | Quando criar os dados de demonstração: padrão por ambiente, desligar pela variável, **nunca em produção**, valor inválido recusado                        | Sem dublês (função pura) · Vitest                                                                                                                    |
 | Unitário       | `apps/web/src/lib/format.test.ts` (9)                       | Prazo relativo ("Hoje", "Amanhã", "Ontem"), dias de atraso, iniciais, plural e data local                                                                 | Sem dublês · Vitest                                                                                                                                  |
 
-### Integração (31), com rotas, banco SQLite real e middleware de autenticação
+### Integração (33), com rotas, banco SQLite real e middleware de autenticação
 
-| Nível do Teste | Arquivo/Classe de Teste                             | O que está sendo validado                                                                                                                                                                                                                                    | Dublê/Ferramenta utilizada                                                        |
-| -------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Integração     | `apps/api/tests/integration/auth.test.ts` (8)       | Cadastro grava no banco (senha em bcrypt) e define cookie `httpOnly`; `/me` com sessão; login inválido (401); **middleware**: sem cookie (401 `UNAUTHENTICATED`) e token adulterado (401 `INVALID_TOKEN`); e-mail duplicado (409); senha fraca (422); logout | Supertest (`request.agent` mantém o cookie) + SQLite real em diretório temporário |
-| Integração     | `apps/api/tests/integration/tasks.test.ts` (5)      | Rotas exigem sessão; CRUD completo persistido; filtros, busca e escape de `%`; isolamento entre usuários (404); validação (título, data inválida, categoria alheia)                                                                                          | Supertest + SQLite real; **Stub** só do relógio (`FixedClock`)                    |
-| Integração     | `apps/api/tests/integration/categories.test.ts` (6) | Sessão obrigatória; CRUD com contagens calculadas por SQL; `ON DELETE SET NULL` mantém a tarefa; nome duplicado (409); cor inválida (422); categoria de outro usuário (404)                                                                                  | Supertest + SQLite real                                                           |
-| Integração     | `apps/api/tests/integration/dashboard.test.ts` (2)  | Resumo exige sessão; métricas mudam ao criar e concluir tarefas                                                                                                                                                                                              | Supertest + SQLite real + `FixedClock`                                            |
-| Integração     | `apps/api/tests/integration/seed.test.ts` (6)       | Migrações de seed criam só o usuário de teste, com categorias e tarefas; login `test@email.com` e métricas do painel; senha errada recusada; conta nova não vê os dados de teste; rodar de novo não duplica; sem seed o banco nasce vazio                    | Supertest + SQLite real                                                           |
-| Integração     | `apps/api/tests/integration/health.test.ts` (4)     | Saúde da API; 404 padrão; JSON malformado (400); migrações criam as tabelas                                                                                                                                                                                  | Supertest + SQLite real                                                           |
+| Nível do Teste | Arquivo/Classe de Teste                                 | O que está sendo validado                                                                                                                                                                                                                                    | Dublê/Ferramenta utilizada                                                        |
+| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Integração     | `apps/api/tests/integration/auth.test.ts` (8)           | Cadastro grava no banco (senha em bcrypt) e define cookie `httpOnly`; `/me` com sessão; login inválido (401); **middleware**: sem cookie (401 `UNAUTHENTICATED`) e token adulterado (401 `INVALID_TOKEN`); e-mail duplicado (409); senha fraca (422); logout | Supertest (`request.agent` mantém o cookie) + SQLite real em diretório temporário |
+| Integração     | `apps/api/tests/integration/tasks.test.ts` (5)          | Rotas exigem sessão; CRUD completo persistido; filtros, busca e escape de `%`; isolamento entre usuários (404); validação (título, data inválida, categoria alheia)                                                                                          | Supertest + SQLite real; **Stub** só do relógio (`FixedClock`)                    |
+| Integração     | `apps/api/tests/integration/categories.test.ts` (6)     | Sessão obrigatória; CRUD com contagens calculadas por SQL; `ON DELETE SET NULL` mantém a tarefa; nome duplicado (409); cor inválida (422); categoria de outro usuário (404)                                                                                  | Supertest + SQLite real                                                           |
+| Integração     | `apps/api/tests/integration/dashboard.test.ts` (2)      | Resumo exige sessão; métricas mudam ao criar e concluir tarefas                                                                                                                                                                                              | Supertest + SQLite real + `FixedClock`                                            |
+| Integração     | `apps/api/tests/integration/seed.test.ts` (6)           | Migrações de seed criam só o usuário de teste, com categorias e tarefas; login `test@email.com` e métricas do painel; senha errada recusada; conta nova não vê os dados de teste; rodar de novo não duplica; sem seed o banco nasce vazio                    | Supertest + SQLite real                                                           |
+| Integração     | `apps/api/tests/integration/health.test.ts` (4)         | Saúde da API; 404 padrão; JSON malformado (400); migrações criam as tabelas                                                                                                                                                                                  | Supertest + SQLite real                                                           |
+| Integração     | `apps/api/tests/integration/loginRateLimit.test.ts` (2) | `/auth/login` bloqueia com 429 `TOO_MANY_REQUESTS` após exceder o limite de tentativas na janela; `/auth/register` não é afetado pelo limite do login                                                                                                        | Supertest + SQLite real; limite reduzido via env só para o teste                  |
 
 ### E2E (7 cenários), com evidências em vídeo e screenshot
 
@@ -108,7 +109,7 @@ http (rotas → middlewares → controllers → schemas zod)
 **Metas mínimas:**
 
 - [x] Pelo menos 10 testes unitários (com no mínimo 2 tipos de dublês de teste documentados): **49 testes, com 5 tipos de dublê** (mock, stub, spy, fake e dummy)
-- [x] Pelo menos 4 testes de integração (rotas + banco real; middleware de autenticação ou serviço externo): **31 testes**
+- [x] Pelo menos 4 testes de integração (rotas + banco real; middleware de autenticação ou serviço externo): **33 testes**
 - [x] Pelo menos 3 cenários E2E (caminho crítico completo + fluxo de erro, com evidências em vídeo/screenshot): **7 cenários**
 
 ---
@@ -175,3 +176,8 @@ npm run test:all
 Outros comandos: `npm run typecheck`, `npm run lint`, `npm run test:coverage` (cobertura da API em `apps/api/coverage/`) e `npm run test:e2e:report` (relatório HTML do Playwright).
 
 Evidências dos testes E2E (vídeos/screenshots) são salvas em: **`e2e/evidencias/`**, uma pasta por cenário com `video.webm`, screenshots e trace em caso de falha. O relatório HTML fica em `playwright-report/`. As duas pastas ficam fora do git; gere de novo com `npm run test:e2e`.
+
+Grupo:
+Alex Caprian
+Vitor Manoel
+Samuel Fernandes

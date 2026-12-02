@@ -44,3 +44,14 @@ export class ConflictError extends AppError {
     super(code, message, details);
   }
 }
+
+export class TooManyRequestsError extends AppError {
+  readonly statusCode = 429;
+
+  constructor(
+    code = "TOO_MANY_REQUESTS",
+    message = "Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.",
+  ) {
+    super(code, message);
+  }
+}

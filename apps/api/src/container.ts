@@ -19,6 +19,7 @@ import { CategoryController } from "./http/controllers/CategoryController.js";
 import { DashboardController } from "./http/controllers/DashboardController.js";
 import { TaskController } from "./http/controllers/TaskController.js";
 import { createAuthenticate } from "./http/middlewares/authenticate.js";
+import { createRateLimiter } from "./http/middlewares/rateLimiter.js";
 
 export interface Container {
   env: Env;
@@ -27,6 +28,7 @@ export interface Container {
   hasher: IPasswordHasher;
   clock: IClock;
   authenticate: RequestHandler;
+  loginRateLimiter: RequestHandler;
   controllers: {
     auth: AuthController;
     categories: CategoryController;
@@ -61,6 +63,10 @@ export function buildContainer({ env, db, clock = new SystemClock() }: Container
     hasher,
     clock,
     authenticate: createAuthenticate(tokens),
+    loginRateLimiter: createRateLimiter({
+      windowMs: env.LOGIN_RATE_LIMIT_WINDOW_MS,
+      max: env.LOGIN_RATE_LIMIT_MAX_ATTEMPTS,
+    }),
     controllers: {
       auth: new AuthController(authService, env),
       categories: new CategoryController(categoryService),
