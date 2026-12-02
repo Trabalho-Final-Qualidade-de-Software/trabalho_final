@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ButtonLink, Button, Spinner } from "../components/atoms";
 import { Alert, EmptyState } from "../components/molecules";
@@ -49,6 +49,19 @@ export function DashboardPage() {
   const [params, setParams] = useSearchParams();
   const toolbar = readToolbar(params);
   const search = useDebouncedValue(toolbar.search.trim());
+
+  // O setSearchParams aplica a mudança da URL numa transição, então dois eventos
+  // seguidos (clicar numa aba e já digitar na busca) leriam o filtro antigo e o
+  // segundo desfaria o primeiro. Guardamos o estado mais recente num ref.
+  const latestToolbar = useRef(toolbar);
+  const query = params.toString();
+  useLayoutEffect(() => {
+    latestToolbar.current = readToolbar(new URLSearchParams(query));
+  }, [query]);
+  const updateToolbar = (next: ToolbarState) => {
+    latestToolbar.current = next;
+    setParams(writeToolbar(next), { replace: true });
+  };
 
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
@@ -183,7 +196,7 @@ export function DashboardPage() {
           title="Nenhuma tarefa encontrada"
           description="Nenhuma tarefa corresponde aos filtros escolhidos."
           action={
-            <Button size="sm" onClick={() => setParams(new URLSearchParams(), { replace: true })}>
+            <Button size="sm" onClick={() => updateToolbar(readToolbar(new URLSearchParams()))}>
               Limpar filtros
             </Button>
           }
@@ -224,7 +237,7 @@ export function DashboardPage() {
           value={toolbar}
           counts={counts}
           categories={categories}
-          onChange={(next) => setParams(writeToolbar(next), { replace: true })}
+          onChange={(patch) => updateToolbar({ ...latestToolbar.current, ...patch })}
         />
         {renderList()}
       </section>

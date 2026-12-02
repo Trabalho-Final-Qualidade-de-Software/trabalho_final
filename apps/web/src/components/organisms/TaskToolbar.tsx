@@ -16,11 +16,13 @@ interface TaskToolbarProps {
   value: ToolbarState;
   counts: Record<StatusFilter, number>;
   categories: Category[];
-  onChange: (next: ToolbarState) => void;
+  /** Recebe só o campo alterado; quem usa junta com o estado mais recente. */
+  onChange: (patch: Partial<ToolbarState>) => void;
 }
 
 export function TaskToolbar({ value, counts, categories, onChange }: TaskToolbarProps) {
-  const set = <K extends keyof ToolbarState>(key: K, v: ToolbarState[K]) => onChange({ ...value, [key]: v });
+  const set = <K extends keyof ToolbarState>(key: K, v: ToolbarState[K]) =>
+    onChange({ [key]: v } as Partial<ToolbarState>);
 
   return (
     <div className="toolbar" role="search">
