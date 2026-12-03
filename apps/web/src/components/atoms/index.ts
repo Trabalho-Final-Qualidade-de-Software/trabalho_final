@@ -12,3 +12,4 @@ export { Select } from "./Select";
 export { Spinner } from "./Spinner";
 export { Swatch } from "./Swatch";
 export { Textarea } from "./Textarea";
+export { ThemeToggle } from "./ThemeToggle";

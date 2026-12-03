@@ -1369,3 +1369,11 @@
 [hidden] {
   display: none !important;
 }
+
+@layer templates {
+  .auth-layout__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}

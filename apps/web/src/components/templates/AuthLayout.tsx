@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Logo } from "../atoms";
+import { Logo, ThemeToggle } from "../atoms";
 
 interface AuthLayoutProps {
   title: string;
@@ -11,8 +11,9 @@ interface AuthLayoutProps {
 export function AuthLayout({ title, description, children, footer }: AuthLayoutProps) {
   return (
     <div className="auth-layout">
-      <header>
+      <header className="auth-layout__head">
         <Logo to="/login" />
+        <ThemeToggle compact />
       </header>
       <main className="auth-layout__main">
         <section className="auth" aria-labelledby="auth-title">

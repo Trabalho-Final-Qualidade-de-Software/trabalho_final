@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { CategoryWithStats, User } from "../../types/api";
-import { Avatar, Button, Dot, Icon, Logo } from "../atoms";
+import { Avatar, Button, Dot, Icon, Logo, ThemeToggle } from "../atoms";
 import { NavItem } from "../molecules";
 
 interface SidebarProps {
@@ -44,6 +44,7 @@ export function Sidebar({ user, categories, onLogout, loggingOut }: SidebarProps
         <span className="sidebar__user-name" title={user.email}>
           {user.name}
         </span>
+        <ThemeToggle compact />
         <Button
           variant="ghost"
           size="sm"
