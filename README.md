@@ -181,3 +181,4 @@ Grupo:
 Alex Caprian
 Vitor Manoel
 Samuel Fernandes
+Carlos Eduardo
