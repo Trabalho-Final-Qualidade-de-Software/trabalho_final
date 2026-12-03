@@ -2,11 +2,11 @@
 
 Gerenciador de tarefas com estratégia de testes cobrindo os três níveis da Pirâmide de Testes: **Unitários**, **Integração** e **Ponta a Ponta (E2E)**.
 
-| Nível      | Testes                          | Ferramentas                                   |
-| ---------- | ------------------------------- | --------------------------------------------- |
-| Unitário   | **58** (40 na API + 18 no web)  | Vitest, com mock, stub, spy, fake e dummy     |
-| Integração | **33**                          | Vitest + Supertest + SQLite real              |
-| E2E        | **10 cenários**                 | Playwright (Chromium), com vídeo e screenshot |
+| Nível      | Testes                         | Ferramentas                                   |
+| ---------- | ------------------------------ | --------------------------------------------- |
+| Unitário   | **58** (40 na API + 18 no web) | Vitest, com mock, stub, spy, fake e dummy     |
+| Integração | **33**                         | Vitest + Supertest + SQLite real              |
+| E2E        | **10 cenários**                | Playwright (Chromium), com vídeo e screenshot |
 
 Cobertura da API (unitários + integração): **95% das instruções e 97% das linhas** (`npm run test:coverage`).
 
@@ -84,7 +84,7 @@ O usuário escolhe entre tema claro e escuro por um botão no login e na barra l
 | Unitário       | `apps/api/tests/unit/http/errorHandler.test.ts` (3)         | `AppError` vira status e corpo padrão; 409; erro inesperado vira 500 sem vazar detalhes                                                                   | **Mock** (`Response` com `vi.fn`), **Dummy** (`Request` e `next`) · Vitest                                                                           |
 | Unitário       | `apps/api/tests/unit/config/env.test.ts` (4)                | Quando criar os dados de demonstração: padrão por ambiente, desligar pela variável, **nunca em produção**, valor inválido recusado                        | Sem dublês (função pura) · Vitest                                                                                                                    |
 | Unitário       | `apps/web/src/lib/format.test.ts` (9)                       | Prazo relativo ("Hoje", "Amanhã", "Ontem"), dias de atraso, iniciais, plural e data local                                                                 | Sem dublês · Vitest                                                                                                                                  |
-| Unitário       | `apps/web/src/lib/theme.test.ts` (9)                        | Tema: a escolha salva vence o sistema; sem escolha segue o sistema; valor salvo inválido é ignorado; alternância claro ↔ escuro; validação do valor     | Sem dublês (funções puras) · Vitest `it.each`                                                                                                        |
+| Unitário       | `apps/web/src/lib/theme.test.ts` (9)                        | Tema: a escolha salva vence o sistema; sem escolha segue o sistema; valor salvo inválido é ignorado; alternância claro ↔ escuro; validação do valor       | Sem dublês (funções puras) · Vitest `it.each`                                                                                                        |
 
 ### Integração (33), com rotas, banco SQLite real e middleware de autenticação
 
@@ -105,7 +105,7 @@ O usuário escolhe entre tema claro e escuro por um botão no login e na barra l
 | E2E            | `e2e/critical-path.spec.ts` | **Caminho crítico completo:** acesso sem sessão → cadastro → painel vazio → criar categoria → criar tarefa (alta, atrasada) → resumo → concluir → editar e reabrir → excluir com confirmação → sair | Playwright (Chromium), vídeo e 8 screenshots nomeados                      |
 | E2E            | `e2e/auth-errors.spec.ts`   | **Fluxos de erro:** login com senha errada; rota privada sem sessão volta ao destino depois do login; cadastro com senha fraca e e-mail duplicado                                                   | Playwright, vídeo e screenshot                                             |
 | E2E            | `e2e/tasks.spec.ts`         | Título curto não cria a tarefa (erro no campo); abas, busca e filtros na URL; nome de categoria repetido; excluir categoria mantém a tarefa                                                         | Playwright, vídeo e screenshot; dados preparados pela API (`page.request`) |
-| E2E            | `e2e/theme.spec.ts`         | **Tema claro/escuro:** alterna no login e a escolha continua depois de recarregar; sem escolha segue o tema do sistema; na sidebar troca o tema e ele se mantém ao navegar | Playwright (`emulateMedia` simula o tema do sistema), screenshots |
+| E2E            | `e2e/theme.spec.ts`         | **Tema claro/escuro:** alterna no login e a escolha continua depois de recarregar; sem escolha segue o tema do sistema; na sidebar troca o tema e ele se mantém ao navegar                          | Playwright (`emulateMedia` simula o tema do sistema), screenshots          |
 
 > **Bug encontrado pela suíte:** o cenário "rota privada sem sessão" mostrou que, depois do login, o app ia para `/` em vez da página que o usuário tentou abrir. A correção está no commit `fix(web): volta para a pagina de destino depois do login`.
 
