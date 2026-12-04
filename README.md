@@ -24,21 +24,24 @@ Cobertura da API (unitários + integração): **95% das instruções e 97% das l
 
 ## 2. Descrição do Sistema
 
-O **Afazer** possibilita que cada usuário organize e administre suas próprias tarefas de maneira independente, separando-as por categorias, níveis de prioridade e prazos. Além disso, oferece um painel de métricas para acompanhar o desempenho geral. Os dados de cada conta permanecem privados e separados dos demais usuários.
+O **Afazer** é um sistema de gerenciamento de tarefas que permite aos usuários organizar suas atividades de forma individualizada. A plataforma oferece recursos para criação, edição, acompanhamento e gerenciamento de tarefas, permitindo classificá-las por categorias, prioridades e prazos. Também disponibiliza indicadores de desempenho por meio de um painel de métricas, facilitando o acompanhamento das atividades. Cada usuário possui um ambiente próprio, garantindo a privacidade e a separação dos dados entre as contas.
 
 **Módulos implementados:**
 
-- **Módulo 1 · Tarefas:** criar, listar, editar, concluir, reabrir e excluir tarefas, com título, descrição, prioridade (baixa, média, alta), prazo e categoria. Inclui filtros por status, prioridade e categoria, busca por título, cálculo de atraso e um painel de métricas (total, pendentes, atrasadas, que vencem em 7 dias e taxa de conclusão).
-- **Módulo 2 · Categorias:** CRUD de categorias com cor e nome único por usuário (sem diferenciar maiúsculas), além de contagem de tarefas, concluídas e atrasadas. Excluir uma categoria mantém as tarefas, que ficam sem categoria.
-- **Autenticação:** cadastro, login, logout e sessão com JWT em cookie `httpOnly`, protegida por middleware. O login tem limite de tentativas por IP (`express-rate-limit`), contra força bruta.
+- **Módulo 1 · Tarefas:** permite criar, visualizar, editar, concluir, reabrir e excluir tarefas, com informações de título, descrição, prioridade, prazo e categoria. Disponibiliza filtros, pesquisa por título, identificação de tarefas atrasadas e indicadores de acompanhamento.
+- **Módulo 2 · Categorias:** possibilita cadastrar, consultar, editar e excluir categorias personalizadas, com identificação por nome e cor. Também apresenta informações sobre a quantidade de tarefas associadas a cada categoria.
+- **Autenticação:** oferece funcionalidades de cadastro, login e logout, utilizando autenticação JWT armazenada em cookie `httpOnly`, além de proteção contra tentativas excessivas de acesso.
 
 **Telas / rotas navegáveis:**
 
-- `/login` (tela de acesso) → `/` (painel com resumo e lista de tarefas) → `/tarefas/nova` e `/tarefas/:id` (formulário)
-- `/cadastro` (criar conta) e `/categorias` (gerenciar categorias)
+- `/login`: acesso à plataforma.
+- `/cadastro`: criação de novas contas.
+- `/`: painel principal com resumo e listagem de tarefas.
+- `/tarefas/nova`: cadastro de tarefas.
+- `/tarefas/:id`: visualização e edição de tarefas.
+- `/categorias`: gerenciamento de categorias.
 
-**Persistência:** SQLite (módulo nativo `node:sqlite` do Node.js), com migrações SQL versionadas em `apps/api/src/infrastructure/database/migrations/`.
-
+**Persistência:** o sistema utiliza SQLite por meio do módulo nativo `node:sqlite` do Node.js, com migrações SQL versionadas para organização e evolução da estrutura do banco de dados.
 ### Arquitetura
 
 Monorepo com npm workspaces:
