@@ -185,7 +185,8 @@ Evidências dos testes E2E (vídeos/screenshots) são salvas em: **`e2e/evidenci
 
 Grupo:
 Alex Caprian
-Vitor Manoel
-Samuel Fernandes
 Carlos Eduardo
+Daniel Siqueira
 Eduarda Viana
+Samuel Fernandes
+Vitor Manoel
