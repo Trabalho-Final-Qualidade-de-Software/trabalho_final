@@ -14,11 +14,17 @@ Cobertura da API (unitários + integração): **95% das instruções e 97% das l
 
 ## 1. Identificação da Equipe
 
-| Nome completo | Matrícula   | Responsabilidade |
-| ------------- | ----------- | ---------------- |
-| _a definir_   | _a definir_ | _a definir_      |
-| _a definir_   | _a definir_ | _a definir_      |
-| _a definir_   | _a definir_ | _a definir_      |
+| Nome completo                         | Matrícula  |
+| ------------------------------------- | ---------- |
+| Alessandro César Costa Guimarães      | PI23100881 |
+| Alex Caprian Oliveira Silva           | PI23100555 |
+| Carlos Eduardo Viana Alves            | PI23100683 |
+| Daniel Felipe Siqueira Silva Bandeira | PI23100931 |
+| Jefferson Mateus Lima Silva           | PI23100728 |
+| Luana Maria Alves Caldas              | PI23100726 |
+| Maria Eduarda Viana Nascimento        | PI23100685 |
+| Samuel Fernandes de Oliveira          | PI23100632 |
+| Vitor Manoel da Silva Costa           | PI23100577 |
 
 ---
 
