@@ -184,10 +184,16 @@ Outros comandos: `npm run typecheck`, `npm run lint`, `npm run test:coverage` (c
 
 Evidências dos testes E2E (vídeos/screenshots) são salvas em: **`e2e/evidencias/`**, uma pasta por cenário com `video.webm`, screenshots e trace em caso de falha. O relatório HTML fica em `playwright-report/`. As duas pastas ficam fora do git; gere de novo com `npm run test:e2e`.
 
-Grupo:
-Alex Caprian
-Carlos Eduardo
-Daniel Siqueira
-Eduarda Viana
-Samuel Fernandes
-Vitor Manoel
+---
+
+## Integrantes do Grupo
+
+- Alessandro César
+- Alex Caprian
+- Carlos Eduardo
+- Daniel Siqueira
+- Jefferson Mateus
+- Luana Maria
+- Maria Eduarda
+- Samuel Fernandes
+- Vitor Manoel
