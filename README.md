@@ -42,6 +42,7 @@ O **Afazer** é um sistema de gerenciamento de tarefas que permite aos usuários
 - `/categorias`: gerenciamento de categorias.
 
 **Persistência:** o sistema utiliza SQLite por meio do módulo nativo `node:sqlite` do Node.js, com migrações SQL versionadas para organização e evolução da estrutura do banco de dados.
+
 ### Arquitetura
 
 Monorepo com npm workspaces:
