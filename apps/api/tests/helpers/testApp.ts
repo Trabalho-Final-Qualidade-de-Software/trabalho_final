@@ -21,6 +21,21 @@ export interface TestAppOptions {
   env?: Record<string, string>;
 }
 
+/**
+ * No Windows com Node 22, o `node:sqlite` pode segurar o arquivo por alguns
+ * instantes depois do `close()`, e apagar a pasta dá EBUSY. A limpeza do banco
+ * temporário não faz parte do que o teste valida, então tentamos algumas vezes e,
+ * se o arquivo continuar preso, deixamos a pasta para o sistema limpar.
+ */
+function removeTempDir(dir: string): void {
+  try {
+    rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code !== "EBUSY" && code !== "EPERM") throw error;
+  }
+}
+
 export function createTestApp({
   today = "2026-12-01",
   seed = false,
@@ -44,7 +59,7 @@ export function createTestApp({
     container,
     cleanup: () => {
       db.close();
-      rmSync(dir, { recursive: true, force: true });
+      removeTempDir(dir);
     },
   };
 }
